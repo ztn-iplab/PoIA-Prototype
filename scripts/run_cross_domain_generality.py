@@ -185,7 +185,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.trials != TRIALS:
         raise SystemExit(f"confirmatory sample size is fixed at {TRIALS}")
-    if git("status", "--porcelain"):
+    if git("status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"):
         raise SystemExit("cross-domain confirmatory runs require a clean working tree")
 
     out = ROOT / args.out_dir

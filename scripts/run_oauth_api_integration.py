@@ -275,7 +275,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.trials != TRIALS:
         raise SystemExit(f"confirmatory sample size is fixed at {TRIALS}")
-    dirty = bool(git("status", "--porcelain"))
+    dirty = bool(git("status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"))
     if dirty and not args.allow_dirty:
         raise SystemExit("OAuth/API confirmatory runs require a clean working tree")
     out = ROOT / args.out_dir

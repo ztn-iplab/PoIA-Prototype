@@ -1,0 +1,6 @@
+written: experiments/revision_20261130/verification_throughput.pdf
+  conc   1: WA med= 0.122 p99=  0.231   ZT med= 0.123 p99=  0.196
+  conc  10: WA med= 0.449 p99=  3.466   ZT med= 0.431 p99=  3.581
+  conc  80: WA med= 0.548 p99= 67.063   ZT med= 0.492 p99= 61.835
+  conc 120: WA med= 0.626 p99=119.783   ZT med= 0.503 p99= 83.038
+  conc 200: WA med= 0.549 p99= 49.690   ZT med= 0.487 p99= 30.310

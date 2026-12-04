@@ -1,0 +1,15 @@
+{
+  "amendment_sha256": "860b6964abef4dc00e51f32362b10bd410a5d3847916e2f82d0554998bd9dca3",
+  "comparative_backend_performance_measured": false,
+  "human_participants": 0,
+  "preregistration_sha256": "74bee3a4ab5948a68b0196d26f36c1eed27a1a19b86ed0854d1724748c6bd89e",
+  "python_version": "3.10.20",
+  "repository_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "repository_dirty": false,
+  "run_id": "revision-20261130",
+  "runner_sha256": "a5d55a3e0fcf44494d19ea052ab383edd87add715c428b4324f364e161b74c39",
+  "tree_clean": true,
+  "web_display_sha256": "bd8c924d95c8a3bbc485b0764eb88b5998a932cd724463f40176e056162d348f",
+  "zt_display_sha256": "15c2a98d168ff5419d8c4ea80192b08fedb7e28cb0a5cc7a0eb76cbe8c3f5f44",
+  "zt_repository_commit": "424e15b2dd360ab206a667da482139f378076f03"
+}

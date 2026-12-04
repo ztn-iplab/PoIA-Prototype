@@ -6,3 +6,7 @@
 # certainly a typo for "httpx". Tests only passed before because httpx
 # happened to be pulled in transitively.)
 httpx==0.28.1
+# Property-based and differential tests of the canonical encoding (scripts/run_canonicalization_fuzz.py).
+hypothesis==6.168.5
+# Browser automation with a virtual WebAuthn authenticator (scripts/run_e2e_lifecycle.py).
+playwright==1.63.0

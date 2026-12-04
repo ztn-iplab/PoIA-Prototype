@@ -5,7 +5,7 @@ Runs the three restricted theories, writes a log beside each one, checks every
 lemma against the outcome the manuscript reports, and records commands,
 outcomes and file hashes in proofs/restricted_theories_manifest.json.
 
-Exit status is non-zero unless all twelve obligations come out as expected, so
+Exit status is non-zero unless all fourteen obligations come out as expected, so
 a silent regression cannot pass.
 
     python3 formal-models/verify_restricted_theories.py
@@ -31,6 +31,8 @@ EXPECTED = {
         "rsi_executable": "verified",                           # non-vacuity
         "legacy_vulnerable_to_referent_substitution": "verified",
         "rsi_accept_uses_committed_version": "verified",
+        "superseded_version_never_read": "verified",            # helper, by induction
+        "rsi_prevents_referent_substitution": "verified",       # the negated form
     },
     "kofn_confinement.spthy": {
         "k1_executable": "verified",                            # non-vacuity
@@ -126,7 +128,7 @@ def main():
         for f in failures:
             print("  -", f)
         return 1
-    print("all 12 obligations matched the reported outcomes")
+    print("all %d obligations matched the reported outcomes" % sum(len(v) for v in EXPECTED.values()))
     return 0
 
 

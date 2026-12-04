@@ -495,8 +495,10 @@
 
               if (showAvatarRow) {
                 const you = shortDisplayName(userEmail) || 'You';
+                // The caption is the only place the recipient appears, so it shows
+                // the full signed value (e.g. the payee's full name), not a short form.
                 const recipientRaw = rest[recipientIdx][1];
-                const recipientLabel = shortDisplayName(recipientRaw) || recipientRaw;
+                const recipientLabel = String(recipientRaw || '').trim();
                 appendAvatarRow(container, you, recipientLabel);
               }
 

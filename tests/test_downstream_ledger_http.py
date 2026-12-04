@@ -30,7 +30,7 @@ class DownstreamLedgerHTTPTests(unittest.TestCase):
             claims = {
                 "request_id": "request-1",
                 "action": "ledger_post",
-                "scope": {"object_id": "record-1", "amount": 20.0},
+                "scope": {"object_id": "record-1", "amount": 20.0, "currency": "USD"},
                 "context": {"on_behalf_of": "principal-1", "rp_id": "poia-ledger"},
                 "intent_hash": "intent-hash-1",
                 "proof_id": "proof-1",

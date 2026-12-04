@@ -126,3 +126,10 @@ class WebAuthnStateStore:
 
 
 webauthn_state_store = WebAuthnStateStore()
+
+
+def without_unset(options: dict) -> dict:
+    """Leave out options the server did not set. Sent as JSON null, an unset
+    ``timeout`` becomes 0 in the browser's WebIDL conversion, and Chromium then
+    fails the ceremony at once with NotAllowedError."""
+    return {key: value for key, value in options.items() if value is not None}

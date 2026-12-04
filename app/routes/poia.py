@@ -53,6 +53,7 @@ from ..human_study import (
     validate_study_ownership,
 )
 from ..intent_codec import build_intent
+from ..server_timing import span
 from ..poia_metrics import log_poia_event
 from ..presentation import render_intent_fields, resolve_scope_display_overrides
 from ..execution_grants import issue_grant
@@ -71,7 +72,7 @@ from ..routes.banking import (
     execute_statements_export,
     execute_transfer,
 )
-from ..webauthn_utils import get_webauthn_server, load_credentials, webauthn_state_store
+from ..webauthn_utils import get_webauthn_server, load_credentials, webauthn_state_store, without_unset
 from ..settings import APP_RP_ID, POIA_EXPERIMENT_MODE, POIA_TEST_MODE, INTENT_TTL_SECONDS
 from fido2.utils import websafe_decode, websafe_encode
 
@@ -274,7 +275,7 @@ def poia_approve(request: Request, intent_id: str) -> HTMLResponse:
         {
             "intent_id": intent_id,
             "intent": intent_record.intent_body,
-            "fields": render_intent_fields(action, scope, context),
+            "fields": render_intent_fields(action, scope, context, user["email"]),
             "nonce": challenge_record.nonce,
             "expires_at": int(challenge_record.expires_at),
         },
@@ -312,10 +313,12 @@ def poia_intent(intent_id: str, request: Request) -> Response:
 
     payload = {
         "intent": intent_record.intent_body,
+        # The owner check above makes the signed user_id the signed-in user's own.
         "display_fields": render_intent_fields(
             intent_record.intent_body.get("action", ""),
             intent_record.intent_body.get("scope", {}),
             intent_record.intent_body.get("context", {}),
+            user["email"],
         ),
         "scope_display_overrides": resolve_scope_display_overrides(
             intent_record.intent_body.get("scope", {})
@@ -443,7 +446,7 @@ def poia_assertion_begin(payload: dict, request: Request) -> Response:
         "userVerification": options.user_verification,
         "timeout": options.timeout,
     }
-    return Response(content=json.dumps({"public_key": public_key_dict}), media_type="application/json")
+    return Response(content=json.dumps({"public_key": without_unset(public_key_dict)}), media_type="application/json")
 
 
 @router.post("/poia/assertion-complete")
@@ -481,7 +484,8 @@ def poia_assertion_complete(payload: dict, request: Request) -> Response:
     }
     credentials, _descriptors = load_credentials(user["id"])
     try:
-        server.authenticate_complete(state, credentials, assertion)
+        with span("signature"):
+            server.authenticate_complete(state, credentials, assertion)
     except Exception as exc:
         log_poia_event(
             event="passkey_complete",
@@ -2073,7 +2077,7 @@ def api_poia_pending(
             return Response(content=json.dumps({"status": "denied", "reason": "device_auth_required"}),
                             media_type="application/json", status_code=401)
     with db_connect() as conn:
-        user = conn.execute("SELECT poia_zt_enabled FROM users WHERE id = ?", (user_id,)).fetchone()
+        user = conn.execute("SELECT poia_zt_enabled, email FROM users WHERE id = ?", (user_id,)).fetchone()
         if not browser_owner:
             if device_id is None or not rp_id:
                 return Response(
@@ -2156,10 +2160,12 @@ def api_poia_pending(
         "status": "pending",
         "intent_id": intent_id,
         "intent": intent_record.intent_body,
+        # Only intents whose signed user_id is this enrolled user's are served.
         "display_fields": render_intent_fields(
             intent_record.intent_body.get("action", ""),
             intent_record.intent_body.get("scope", {}),
             intent_record.intent_body.get("context", {}),
+            user["email"],
         ),
         "scope_display_overrides": resolve_scope_display_overrides(
             intent_record.intent_body.get("scope", {})

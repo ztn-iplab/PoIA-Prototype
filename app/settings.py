@@ -50,10 +50,9 @@ RSI_ENABLED = os.getenv("RSI_ENABLED", "true").lower() == "true"
 # single-root behavior for paired evaluation, matching the Tamarin K1 vs K2
 # comparison in formal-models/kofn_confinement.spthy.
 KOFN_ENABLED = os.getenv("KOFN_ENABLED", "true").lower() == "true"
+# k: how many roots must report the same value. Root A (this process, primary
+# store) is always one root; the others are listed in KOFN_ROOT_URLS (service mode).
 KOFN_K = int(os.getenv("KOFN_K", "2"))
-KOFN_N = int(os.getenv("KOFN_N", "2"))
-if (KOFN_K, KOFN_N) != (2, 2):
-    raise ValueError("Only the 2-of-2 configuration (KOFN_K=2, KOFN_N=2) is implemented.")
 
 # Where the second commitment root lives.
 #   inprocess  two functions in this process over the same database: a
@@ -69,6 +68,16 @@ KOFN_ROOT_B_URL = os.getenv("KOFN_ROOT_B_URL", "http://127.0.0.1:8613")
 KOFN_ROOT_B_TIMEOUT_S = float(os.getenv("KOFN_ROOT_B_TIMEOUT_S", "2.0"))
 # Root B signs its replies; the gate verifies with this public half only.
 KOFN_ROOT_B_PUBLIC_KEY = os.getenv("KOFN_ROOT_B_PUBLIC_KEY", "")
+# More than one service root (k-of-n with n >= 3): comma-separated, in the same order.
+# Unset, the single Root B above is used (2-of-2).
+KOFN_ROOT_URLS = [u.strip() for u in os.getenv("KOFN_ROOT_URLS", "").split(",") if u.strip()]
+KOFN_ROOT_PUBLIC_KEYS = [k.strip() for k in os.getenv("KOFN_ROOT_PUBLIC_KEYS", "").split(",") if k.strip()]
+if len(KOFN_ROOT_URLS) != len(KOFN_ROOT_PUBLIC_KEYS):
+    raise ValueError("KOFN_ROOT_URLS and KOFN_ROOT_PUBLIC_KEYS must list the same number of roots.")
+_n = 1 + (len(KOFN_ROOT_URLS) if KOFN_ROOT_URLS else 1)
+if not (1 < KOFN_K <= _n and 2 * KOFN_K > _n):
+    # k > n/2 makes the agreed value unique: two disjoint groups of k cannot both exist.
+    raise ValueError(f"KOFN_K must satisfy n/2 < k <= n (n = {_n}).")
 MFA_ENROLL_SECRET = os.getenv("MFA_ENROLL_SECRET", SESSION_SECRET)
 MFA_ENROLL_TTL_MINUTES = 10
 TOTP_INTERVAL_SECONDS = 30

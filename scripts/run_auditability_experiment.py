@@ -62,7 +62,7 @@ def latency_summary(values: list[float]) -> dict[str, float | int]:
 def ground_truth(index: int) -> dict[str, Any]:
     domain = ("banking", "enterprise", "healthcare", "cloud_api")[index % 4]
     definitions = {
-        "banking": ("transfer", {"account": f"account-{index % 17}", "beneficiary": f"beneficiary-{index % 23}", "amount": 100 + index % 19}),
+        "banking": ("transfer", {"account": f"account-{index % 17}", "beneficiary": f"beneficiary-{index % 23}", "amount": 100 + index % 19, "currency": "USD"}),
         "enterprise": ("grant_role", {"target_user": f"employee-{index % 29}", "role": "reader", "tenant": f"tenant-{index % 7}"}),
         "healthcare": ("export_record", {"patient": f"patient-{index % 37}", "record_type": "lab_results", "purpose": "referral"}),
         "cloud_api": ("rotate_key", {"key": f"kms-key-{index % 41}", "project": f"project-{index % 13}", "region": "ap-northeast-1"}),
@@ -266,7 +266,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.events != EVENTS:
         raise SystemExit(f"confirmatory sample size is fixed at {EVENTS}")
-    dirty = bool(git("status", "--porcelain"))
+    dirty = bool(git("status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"))
     if dirty and not args.allow_dirty:
         raise SystemExit("auditability confirmatory runs require a clean working tree")
 

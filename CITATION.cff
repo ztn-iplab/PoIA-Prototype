@@ -9,6 +9,8 @@ abstract: >-
   atomic with the protected effect, and k-of-n independent commitment
   confinement before signing.
 type: software
+version: "v2.0-journal"
+date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/ztn-iplab/PoIA-Prototype"
 authors:

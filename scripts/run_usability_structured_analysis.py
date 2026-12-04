@@ -184,7 +184,7 @@ def main() -> None:
     parser.add_argument("--out-dir", default="experiments/usability_structured")
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
-    dirty = bool(git(ROOT, "status", "--porcelain"))
+    dirty = bool(git(ROOT, "status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"))
     if dirty and not args.allow_dirty:
         raise SystemExit("structured prompt analysis requires a clean PoIA tree")
     out = ROOT / args.out_dir

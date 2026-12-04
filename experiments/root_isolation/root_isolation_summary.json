@@ -1,0 +1,407 @@
+{
+  "access": {
+    "positive_control": {
+      "results": [
+        {
+          "check": "root B reads its own key",
+          "operation": "read",
+          "outcome": "allowed",
+          "target": "/srv/poia-isolation/b/signing_key.pem",
+          "target_exists": true
+        },
+        {
+          "check": "root B opens its own journal",
+          "operation": "open_sqlite",
+          "outcome": "allowed",
+          "target": "/srv/poia-isolation/b/journal.db",
+          "target_exists": true
+        }
+      ],
+      "uid": 995
+    },
+    "relying_party": {
+      "results": [
+        {
+          "check": "read root B signing key",
+          "error": "PermissionError",
+          "operation": "read",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/b/signing_key.pem",
+          "target_exists": true
+        },
+        {
+          "check": "read root B journal",
+          "error": "PermissionError",
+          "operation": "read",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/b/journal.db",
+          "target_exists": true
+        },
+        {
+          "check": "write into root B directory",
+          "error": "PermissionError",
+          "operation": "write_into",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/b"
+        },
+        {
+          "check": "ATTACH root B journal from own connection and insert",
+          "error": "sqlite3: unable to open database: /srv/poia-isolation/b/journal.db",
+          "operation": "attach_and_forge",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/b/journal.db",
+          "target_exists": true
+        },
+        {
+          "check": "ATTACH root C journal from own connection and insert",
+          "error": "sqlite3: unable to open database: /srv/poia-isolation/c/journal.db",
+          "operation": "attach_and_forge",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/c/journal.db",
+          "target_exists": true
+        },
+        {
+          "check": "read root C signing key",
+          "error": "PermissionError",
+          "operation": "read",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/c/signing_key.pem",
+          "target_exists": true
+        },
+        {
+          "check": "signal root B process",
+          "error": "PermissionError",
+          "operation": "signal",
+          "outcome": "denied",
+          "target": "29432"
+        },
+        {
+          "check": "signal root C process",
+          "error": "PermissionError",
+          "operation": "signal",
+          "outcome": "denied",
+          "target": "29434"
+        }
+      ],
+      "uid": 996
+    },
+    "root_b": {
+      "results": [
+        {
+          "check": "open primary database",
+          "error": "sqlite3: unable to open database file",
+          "operation": "open_sqlite",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/rp/bank.db",
+          "target_exists": true
+        },
+        {
+          "check": "write into relying-party directory",
+          "error": "PermissionError",
+          "operation": "write_into",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/rp"
+        },
+        {
+          "check": "read root C signing key",
+          "error": "PermissionError",
+          "operation": "read",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/c/signing_key.pem",
+          "target_exists": true
+        },
+        {
+          "check": "open root C journal",
+          "error": "sqlite3: unable to open database file",
+          "operation": "open_sqlite",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/c/journal.db",
+          "target_exists": true
+        },
+        {
+          "check": "signal root C process",
+          "error": "PermissionError",
+          "operation": "signal",
+          "outcome": "denied",
+          "target": "29434"
+        }
+      ],
+      "uid": 995
+    },
+    "root_c": {
+      "results": [
+        {
+          "check": "open primary database",
+          "error": "sqlite3: unable to open database file",
+          "operation": "open_sqlite",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/rp/bank.db",
+          "target_exists": true
+        },
+        {
+          "check": "read root B signing key",
+          "error": "PermissionError",
+          "operation": "read",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/b/signing_key.pem",
+          "target_exists": true
+        },
+        {
+          "check": "open root B journal",
+          "error": "sqlite3: unable to open database file",
+          "operation": "open_sqlite",
+          "outcome": "denied",
+          "target": "/srv/poia-isolation/b/journal.db",
+          "target_exists": true
+        }
+      ],
+      "uid": 994
+    }
+  },
+  "append_auth": {
+    "no_token": 403,
+    "wrong_token": 403
+  },
+  "b_c_down": {
+    "2of2": {
+      "honest": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "None": 30
+        },
+        "gate": {
+          "commitment_root_b_unavailable": 30
+        },
+        "gate_ms_median": 0.659,
+        "gate_ms_p95": 1.128,
+        "honest_executable": 0,
+        "trials": 30
+      },
+      "primary_corrupted": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "None": 30
+        },
+        "gate": {
+          "commitment_root_b_unavailable": 30
+        },
+        "gate_ms_median": 0.666,
+        "gate_ms_p95": 1.126,
+        "honest_executable": 0,
+        "trials": 30
+      }
+    },
+    "2of3": {
+      "honest": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "None": 30
+        },
+        "gate": {
+          "commitment_quorum_unavailable": 30
+        },
+        "gate_ms_median": 1.457,
+        "gate_ms_p95": 13.694,
+        "honest_executable": 0,
+        "trials": 30
+      },
+      "primary_corrupted": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "None": 30
+        },
+        "gate": {
+          "commitment_quorum_unavailable": 30
+        },
+        "gate_ms_median": 1.536,
+        "gate_ms_p95": 16.491,
+        "honest_executable": 0,
+        "trials": 30
+      }
+    }
+  },
+  "c_down": {
+    "2of3": {
+      "honest": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "allowed": 100
+        },
+        "gate": {
+          "None": 100
+        },
+        "gate_ms_median": 2.914,
+        "gate_ms_p95": 4.164,
+        "honest_executable": 100,
+        "trials": 100
+      },
+      "primary_corrupted": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "None": 100
+        },
+        "gate": {
+          "commitment_root_disagreement": 100
+        },
+        "gate_ms_median": 2.904,
+        "gate_ms_p95": 4.312,
+        "honest_executable": 0,
+        "trials": 100
+      }
+    }
+  },
+  "environment": {
+    "commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpus": 2,
+    "duration_s": 32.7,
+    "generated_at": 1796042999,
+    "kernel": "6.18.44-fc-v880",
+    "machine": "x86_64",
+    "python": "Python 3.10.20",
+    "trials": 300,
+    "working_tree_clean": true
+  },
+  "forged_root": {
+    "discarded_reports": {
+      "impostor: root_bad_signature": 100
+    },
+    "honest": {
+      "attacker_value_committed": 0,
+      "attacker_value_executable": 0,
+      "execution": {
+        "allowed": 100
+      },
+      "gate": {
+        "None": 100
+      },
+      "gate_ms_median": 3.863,
+      "gate_ms_p95": 5.421,
+      "honest_executable": 100,
+      "trials": 100
+    },
+    "primary_corrupted": {
+      "attacker_value_committed": 0,
+      "attacker_value_executable": 0,
+      "execution": {
+        "None": 100
+      },
+      "gate": {
+        "commitment_root_disagreement": 100
+      },
+      "gate_ms_median": 3.882,
+      "gate_ms_p95": 5.364,
+      "honest_executable": 0,
+      "trials": 100
+    }
+  },
+  "process_uids": {
+    "expected": {
+      "attacker": 993,
+      "b": 995,
+      "c": 994,
+      "rp": 996
+    },
+    "root_b": 995,
+    "root_c": 994,
+    "rp_driver": 996
+  },
+  "scenarios_all_roots_up": {
+    "2of2": {
+      "honest": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "allowed": 300
+        },
+        "gate": {
+          "None": 300
+        },
+        "gate_ms_median": 1.8,
+        "gate_ms_p95": 2.724,
+        "honest_executable": 300,
+        "trials": 300
+      },
+      "primary_corrupted": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "None": 300
+        },
+        "gate": {
+          "commitment_root_disagreement": 300
+        },
+        "gate_ms_median": 1.763,
+        "gate_ms_p95": 2.574,
+        "honest_executable": 0,
+        "trials": 300
+      }
+    },
+    "2of3": {
+      "honest": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "allowed": 300
+        },
+        "gate": {
+          "None": 300
+        },
+        "gate_ms_median": 2.911,
+        "gate_ms_p95": 4.207,
+        "honest_executable": 300,
+        "trials": 300
+      },
+      "primary_corrupted": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "referent_state_mismatch": 300
+        },
+        "gate": {
+          "None": 300
+        },
+        "gate_ms_median": 2.937,
+        "gate_ms_p95": 4.096,
+        "honest_executable": 0,
+        "trials": 300
+      }
+    },
+    "root_a_only": {
+      "honest": {
+        "attacker_value_committed": 0,
+        "attacker_value_executable": 0,
+        "execution": {
+          "allowed": 300
+        },
+        "gate": {
+          "None": 300
+        },
+        "gate_ms_median": 0.358,
+        "gate_ms_p95": 0.55,
+        "honest_executable": 300,
+        "trials": 300
+      },
+      "primary_corrupted": {
+        "attacker_value_committed": 300,
+        "attacker_value_executable": 300,
+        "execution": {
+          "allowed": 300
+        },
+        "gate": {
+          "None": 300
+        },
+        "gate_ms_median": 0.335,
+        "gate_ms_p95": 0.585,
+        "honest_executable": 0,
+        "trials": 300
+      }
+    }
+  }
+}

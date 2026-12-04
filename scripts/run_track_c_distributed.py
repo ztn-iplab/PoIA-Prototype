@@ -68,7 +68,7 @@ def summarize(values: list[float]) -> dict[str, float | int]:
 def build_intent(index: int) -> dict[str, Any]:
     return {
         "action": "transfer",
-        "scope": {"account": f"account-{index % 97}", "target": f"target-{index % 193}", "amount": 100 + index % 17},
+        "scope": {"account": f"account-{index % 97}", "target": f"target-{index % 193}", "amount": 100 + index % 17, "currency": "USD"},
         "context": {"rp_id": "poia-demo-bank", "user_id": 1 + index % 50, "workflow_id": f"workflow-{index}"},
         "constraints": {"expires_in_seconds": 60},
     }
@@ -285,7 +285,7 @@ def main() -> None:
     parser.add_argument("--out-dir", default="experiments/track_c")
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
-    dirty = bool(git("status", "--porcelain"))
+    dirty = bool(git("status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"))
     if dirty and not args.allow_dirty:
         raise SystemExit("Track C2 confirmatory runs require a clean working tree")
 

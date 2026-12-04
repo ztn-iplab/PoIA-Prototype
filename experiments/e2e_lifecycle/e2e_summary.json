@@ -1,0 +1,340 @@
+{
+  "checks": {
+    "baseline_all_executed": true,
+    "race_violations": 0,
+    "timing_rows_all_paid_approved": true
+  },
+  "environment": {
+    "commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+    "cpus": 2,
+    "duration_s": 154.6,
+    "generated_at": 1796043055,
+    "latency_trials": 300,
+    "python": "3.10.20",
+    "race_trials": 200,
+    "trials": 50,
+    "working_tree_clean": true
+  },
+  "latency": [
+    {
+      "backend": "none (PoIA disabled)",
+      "n": 300,
+      "parts_ms": {
+        "commit": {
+          "median": 3.609,
+          "p95": 5.159,
+          "p99": 6.47
+        },
+        "execute": {
+          "median": 1.162,
+          "p95": 1.782,
+          "p99": 2.172
+        },
+        "other": {
+          "median": 1.295,
+          "p95": 1.725,
+          "p99": 2.352
+        }
+      },
+      "path_total_ms": {
+        "median": 6.071,
+        "p95": 8.431,
+        "p99": 9.803
+      },
+      "per_request_ms": {
+        "transfer request": {
+          "commit": {
+            "median": 3.609,
+            "p95": 5.159,
+            "p99": 6.47
+          },
+          "execute": {
+            "median": 1.162,
+            "p95": 1.782,
+            "p99": 2.172
+          },
+          "total": {
+            "median": 6.071,
+            "p95": 8.431,
+            "p99": 9.803
+          }
+        }
+      }
+    },
+    {
+      "backend": "webauthn",
+      "n": 300,
+      "parts_ms": {
+        "commit": {
+          "median": 8.985,
+          "p95": 12.167,
+          "p99": 14.748
+        },
+        "execute": {
+          "median": 0.374,
+          "p95": 0.636,
+          "p99": 0.992
+        },
+        "nonce": {
+          "median": 0.244,
+          "p95": 0.405,
+          "p99": 0.628
+        },
+        "other": {
+          "median": 16.945,
+          "p95": 23.014,
+          "p99": 33.56
+        },
+        "referent": {
+          "median": 0.098,
+          "p95": 0.203,
+          "p99": 0.286
+        },
+        "roots": {
+          "median": 2.709,
+          "p95": 4.455,
+          "p99": 5.846
+        },
+        "signature": {
+          "median": 0.805,
+          "p95": 1.934,
+          "p99": 3.042
+        }
+      },
+      "path_total_ms": {
+        "median": 30.677,
+        "p95": 40.012,
+        "p99": 58.36
+      },
+      "per_request_ms": {
+        "approval page": {
+          "commit": {
+            "median": 0.009,
+            "p95": 0.019,
+            "p99": 0.046
+          },
+          "total": {
+            "median": 2.39,
+            "p95": 3.619,
+            "p99": 4.548
+          }
+        },
+        "assertion begin": {
+          "commit": {
+            "median": 0.011,
+            "p95": 0.032,
+            "p99": 0.148
+          },
+          "total": {
+            "median": 4.056,
+            "p95": 6.181,
+            "p99": 7.77
+          }
+        },
+        "assertion complete": {
+          "commit": {
+            "median": 4.091,
+            "p95": 5.786,
+            "p99": 8.925
+          },
+          "signature": {
+            "median": 0.805,
+            "p95": 1.934,
+            "p99": 3.042
+          },
+          "total": {
+            "median": 10.251,
+            "p95": 14.304,
+            "p99": 22.175
+          }
+        },
+        "execute": {
+          "commit": {
+            "median": 2.343,
+            "p95": 3.362,
+            "p99": 5.144
+          },
+          "execute": {
+            "median": 0.374,
+            "p95": 0.636,
+            "p99": 0.992
+          },
+          "nonce": {
+            "median": 0.244,
+            "p95": 0.405,
+            "p99": 0.628
+          },
+          "referent": {
+            "median": 0.098,
+            "p95": 0.203,
+            "p99": 0.286
+          },
+          "total": {
+            "median": 5.268,
+            "p95": 7.341,
+            "p99": 12.808
+          }
+        },
+        "transfer request": {
+          "commit": {
+            "median": 2.377,
+            "p95": 3.509,
+            "p99": 4.61
+          },
+          "roots": {
+            "median": 2.709,
+            "p95": 4.455,
+            "p99": 5.846
+          },
+          "total": {
+            "median": 8.141,
+            "p95": 11.984,
+            "p99": 13.78
+          }
+        }
+      }
+    },
+    {
+      "backend": "zt",
+      "n": 300,
+      "parts_ms": {
+        "commit": {
+          "median": 10.553,
+          "p95": 13.356,
+          "p99": 18.454
+        },
+        "execute": {
+          "median": 0.333,
+          "p95": 0.522,
+          "p99": 0.64
+        },
+        "nonce": {
+          "median": 0.217,
+          "p95": 0.353,
+          "p99": 0.489
+        },
+        "other": {
+          "median": 25.368,
+          "p95": 49.042,
+          "p99": 70.602
+        },
+        "referent": {
+          "median": 0.09,
+          "p95": 0.169,
+          "p99": 0.251
+        },
+        "roots": {
+          "median": 2.359,
+          "p95": 3.173,
+          "p99": 3.663
+        },
+        "signature": {
+          "median": 0.38,
+          "p95": 0.519,
+          "p99": 0.586
+        }
+      },
+      "path_total_ms": {
+        "median": 39.351,
+        "p95": 65.326,
+        "p99": 89.262
+      },
+      "per_request_ms": {
+        "device approve": {
+          "commit": {
+            "median": 3.84,
+            "p95": 5.384,
+            "p99": 8.901
+          },
+          "signature": {
+            "median": 0.19,
+            "p95": 0.266,
+            "p99": 0.333
+          },
+          "total": {
+            "median": 7.916,
+            "p95": 11.203,
+            "p99": 13.634
+          }
+        },
+        "device poll": {
+          "commit": {
+            "median": 1.936,
+            "p95": 2.678,
+            "p99": 4.126
+          },
+          "signature": {
+            "median": 0.183,
+            "p95": 0.256,
+            "p99": 0.306
+          },
+          "total": {
+            "median": 19.594,
+            "p95": 43.44,
+            "p99": 63.692
+          }
+        },
+        "execute": {
+          "commit": {
+            "median": 2.296,
+            "p95": 2.794,
+            "p99": 3.701
+          },
+          "execute": {
+            "median": 0.333,
+            "p95": 0.522,
+            "p99": 0.64
+          },
+          "nonce": {
+            "median": 0.217,
+            "p95": 0.353,
+            "p99": 0.489
+          },
+          "referent": {
+            "median": 0.09,
+            "p95": 0.169,
+            "p99": 0.251
+          },
+          "total": {
+            "median": 4.704,
+            "p95": 6.12,
+            "p99": 7.278
+          }
+        },
+        "transfer request": {
+          "commit": {
+            "median": 2.367,
+            "p95": 3.089,
+            "p99": 4.678
+          },
+          "roots": {
+            "median": 2.359,
+            "p95": 3.173,
+            "p99": 3.663
+          },
+          "total": {
+            "median": 7.24,
+            "p95": 9.582,
+            "p99": 13.701
+          }
+        }
+      }
+    }
+  ],
+  "lifecycle": {
+    "webauthn | benign_update | True | True | 200 |  | approved": 50,
+    "webauthn | honest | True | True | 200 |  | approved": 50,
+    "webauthn | other_transfer_same_payee | True | True | 200 |  | approved": 50,
+    "webauthn | rewrite_after_approval | True | True | 409 | referent_state_mismatch | None": 50,
+    "webauthn | rewrite_before_request | False | False | None | refused at creation: commitment_root_disagreement | None": 50,
+    "zt | benign_update | True | True | 200 |  | approved": 50,
+    "zt | honest | True | True | 200 |  | approved": 50,
+    "zt | other_transfer_same_payee | True | True | 200 |  | approved": 50,
+    "zt | rewrite_after_approval | True | True | 409 | referent_state_mismatch | None": 50,
+    "zt | rewrite_before_request | False | False | None | refused at creation: commitment_root_disagreement | None": 50
+  },
+  "race": {
+    "edit first: transfer refused": 106,
+    "transfer first: paid the committed account, then the edit applied": 94
+  }
+}

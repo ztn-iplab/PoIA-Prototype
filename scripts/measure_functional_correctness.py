@@ -41,6 +41,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
+import math
 import random
 import sys
 import time
@@ -70,24 +72,59 @@ CATEGORIES = [c for _row, cats, _e in TABLE_ROWS for c in cats]
 ACCEPT_CATEGORIES = {c for _r, cats, exp in TABLE_ROWS if exp == "Accept" for c in cats}
 
 
-def indep_normalize(value: Any) -> Any:
-    """Independent normalizer: unicodedata + plain Python only.
+# From docs/canonical_form.md, Section 2.2, written out here rather than imported.
+_INDEP_MINOR_UNITS = {"USD": 2, "EUR": 2, "GBP": 2, "CHF": 2, "CNY": 2, "INR": 2, "KES": 2, "TZS": 2,
+                      "JPY": 0, "KRW": 0, "RWF": 0}
+_INDEP_MONEY = {"amount", "new_daily_limit", "daily_transfer_limit", "current_daily_limit"}
 
-    Deliberately does NOT import app.intent_codec. Mirrors the documented
-    normalization contract (NFC strings and keys, integral floats to int,
-    sorted keys) so the application's canonicalizer can be cross-checked
-    against a separately written implementation.
+
+def _indep_money(value: Any, currency: Any) -> str:
+    from decimal import Decimal
+
+    if currency not in _INDEP_MINOR_UNITS or isinstance(value, bool):
+        raise TypeError("money needs a known currency")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise TypeError("non-finite money")
+    if isinstance(value, str) and not re.fullmatch(r"-?(0|[1-9][0-9]*)(\.[0-9]+)?", value):
+        raise TypeError("malformed money string")
+    if not isinstance(value, (int, float, str)):
+        raise TypeError("money type")
+    amount = Decimal(str(value))
+    places = _INDEP_MINOR_UNITS[currency]
+    step = Decimal(1).scaleb(-places)
+    if amount != amount.quantize(step):
+        raise TypeError("more precise than the currency allows")
+    text = format(amount.quantize(step), "f")
+    return text[1:] if text.startswith("-") and Decimal(text) == 0 else text  # negative zero is zero
+
+
+def indep_normalize(value: Any) -> Any:
+    """Independent normalizer: unicodedata, decimal and plain Python only.
+
+    Deliberately does NOT import app.intent_codec. Written from the specification
+    (docs/canonical_form.md): NFC strings and keys, money as a decimal string with
+    the currency's minor-unit digits, integral floats to int, sorted keys. It shares
+    no code with the application; it shares authors, so it can share their reading
+    of the specification (see the manuscript's discussion of correlated faults).
     """
     if isinstance(value, str):
         return unicodedata.normalize("NFC", value)
     if isinstance(value, bool) or value is None or isinstance(value, int):
         return value
     if isinstance(value, float):
+        if not math.isfinite(value):
+            raise TypeError("non-finite number")
         return int(value) if value.is_integer() else value
     if isinstance(value, list):
         return [indep_normalize(v) for v in value]
     if isinstance(value, dict):
-        return {unicodedata.normalize("NFC", k): indep_normalize(v) for k, v in value.items()}
+        out = {}
+        for k, v in value.items():
+            key = unicodedata.normalize("NFC", k)
+            if key in out:
+                raise TypeError("keys equal after NFC")
+            out[key] = _indep_money(v, value.get("currency")) if key in _INDEP_MONEY else indep_normalize(v)
+        return out
     raise TypeError(f"unsupported: {type(value).__name__}")
 
 

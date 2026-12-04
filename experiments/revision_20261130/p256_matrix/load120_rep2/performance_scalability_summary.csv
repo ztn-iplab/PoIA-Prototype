@@ -1,0 +1,4 @@
+mode,configuration,users,operations,server_side_throughput_ops_per_second,intent_construction_median_ms,canonicalization_median_ms,signature_generation_median_ms,verification_median_ms,server_side_latency_median_ms,end_to_end_latency_median_ms,end_to_end_latency_p95_ms,modeled_user_interaction_ms
+baseline,Baseline session authorization,120,30000,30808.949603872516,0.000288,0.003089,0.0,0.003669,0.007677,0.007677,0.025471549999999992,0.0
+poia_webauthn,PoIA with WebAuthn,120,30000,3129.742485421466,0.00278,0.0722,0.434309,0.625766,1.555941,5501.5559410000005,5577.3988049,5500.0
+poia_zt_authenticator,PoIA with ZT-Authenticator,120,30000,3691.6035687921803,0.0026105,0.0678605,0.30340449999999997,0.4199705,0.838781,3400.838781,3408.69138325,3400.0

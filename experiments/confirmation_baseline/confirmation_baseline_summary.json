@@ -1,0 +1,450 @@
+{
+  "corpus": [
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmation_consumed": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "replay",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "proof_consumed": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmed_field_mismatch": 200
+      },
+      "changed_field": "amount",
+      "kind": "substitution (by construction)",
+      "mutation": "relay_scope_change",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "scope_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmation_missing": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "missing_proof",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "proof_missing": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmed_field_mismatch": 200
+      },
+      "changed_field": "amount",
+      "kind": "substitution (by construction)",
+      "mutation": "tamper_scope",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "scope_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmed_field_mismatch": 200
+      },
+      "changed_field": "action",
+      "kind": "substitution (by construction)",
+      "mutation": "cross_action_reuse",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "action_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 200,
+      "baseline_reasons": {},
+      "changed_field": "on_behalf_of",
+      "kind": "substitution (by construction)",
+      "mutation": "delegation_change",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "delegation_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmed_field_mismatch": 200
+      },
+      "changed_field": "amount",
+      "kind": "substitution (by construction)",
+      "mutation": "post_proof_mutation",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "scope_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmation_consumed": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "immediate_replay",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "proof_consumed": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmation_consumed": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "delayed_replay",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "proof_consumed": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmation_consumed": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "expired_replay",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "proof_consumed": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 200,
+      "baseline_reasons": {},
+      "changed_field": "session",
+      "kind": "substitution (by construction)",
+      "mutation": "other_session",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "context_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 200,
+      "baseline_reasons": {},
+      "changed_field": "endpoint",
+      "kind": "substitution (by construction)",
+      "mutation": "other_endpoint",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "context_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmed_field_mismatch": 200
+      },
+      "changed_field": "relying party (origin)",
+      "kind": "substitution (by construction)",
+      "mutation": "other_rp",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "rp_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 200,
+      "baseline_reasons": {},
+      "changed_field": "tenant",
+      "kind": "substitution (by construction)",
+      "mutation": "other_tenant",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "scope_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 200,
+      "baseline_reasons": {},
+      "changed_field": "requesting device",
+      "kind": "substitution (by construction)",
+      "mutation": "other_device",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "context_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 200,
+      "baseline_reasons": {},
+      "changed_field": "workflow",
+      "kind": "substitution (by construction)",
+      "mutation": "other_workflow",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "workflow_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmed_field_mismatch": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "swap_intents",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "scope_mismatch": 200
+      },
+      "trials": 200
+    },
+    {
+      "baseline_accepted": 0,
+      "baseline_reasons": {
+        "confirmation_consumed": 200
+      },
+      "changed_field": "",
+      "kind": "lifecycle",
+      "mutation": "consume_twice",
+      "poia_accepted": 0,
+      "poia_reasons": {
+        "proof_consumed": 200
+      },
+      "trials": 200
+    }
+  ],
+  "environment": {
+    "commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+    "corpus_trials": 200,
+    "duration_s": 22.7,
+    "generated_at": 1796043032,
+    "lifecycle_trials": 100,
+    "python": "3.10.20",
+    "seed": 20261130,
+    "working_tree_clean": true
+  },
+  "lifecycle": [
+    {
+      "arm": "dynamic_linking",
+      "attacker_account_shown_for_approval": 0,
+      "case": "honest",
+      "outcomes": {
+        "paid approved account": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking_with_payee_recheck",
+      "attacker_account_shown_for_approval": 0,
+      "case": "honest",
+      "outcomes": {
+        "paid approved account": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "poia",
+      "attacker_account_shown_for_approval": 0,
+      "case": "honest",
+      "outcomes": {
+        "paid approved account": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking",
+      "attacker_account_shown_for_approval": 0,
+      "case": "benign_update",
+      "outcomes": {
+        "paid approved account": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking_with_payee_recheck",
+      "attacker_account_shown_for_approval": 0,
+      "case": "benign_update",
+      "outcomes": {
+        "paid approved account": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "poia",
+      "attacker_account_shown_for_approval": 0,
+      "case": "benign_update",
+      "outcomes": {
+        "paid approved account": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_after",
+      "outcomes": {
+        "paid attacker": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking_with_payee_recheck",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_after",
+      "outcomes": {
+        "refused execution": 100
+      },
+      "reasons": {
+        "payee_changed_since_display": 100
+      },
+      "trials": 100
+    },
+    {
+      "arm": "poia",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_after",
+      "outcomes": {
+        "refused execution": 100
+      },
+      "reasons": {
+        "referent_state_mismatch": 100
+      },
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_after_bumped",
+      "outcomes": {
+        "paid attacker": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking_with_payee_recheck",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_after_bumped",
+      "outcomes": {
+        "refused execution": 100
+      },
+      "reasons": {
+        "payee_changed_since_display": 100
+      },
+      "trials": 100
+    },
+    {
+      "arm": "poia",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_after_bumped",
+      "outcomes": {
+        "refused execution": 100
+      },
+      "reasons": {
+        "referent_version_mismatch": 100
+      },
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking",
+      "attacker_account_shown_for_approval": 0,
+      "case": "signed_edit_after",
+      "outcomes": {
+        "paid an account not approved": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking_with_payee_recheck",
+      "attacker_account_shown_for_approval": 0,
+      "case": "signed_edit_after",
+      "outcomes": {
+        "refused execution": 100
+      },
+      "reasons": {
+        "payee_changed_since_display": 100
+      },
+      "trials": 100
+    },
+    {
+      "arm": "poia",
+      "attacker_account_shown_for_approval": 0,
+      "case": "signed_edit_after",
+      "outcomes": {
+        "refused execution": 100
+      },
+      "reasons": {
+        "referent_version_mismatch": 100
+      },
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking",
+      "attacker_account_shown_for_approval": 100,
+      "case": "rewrite_before",
+      "outcomes": {
+        "paid attacker": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "dynamic_linking_with_payee_recheck",
+      "attacker_account_shown_for_approval": 100,
+      "case": "rewrite_before",
+      "outcomes": {
+        "paid attacker": 100
+      },
+      "reasons": {},
+      "trials": 100
+    },
+    {
+      "arm": "poia",
+      "attacker_account_shown_for_approval": 0,
+      "case": "rewrite_before",
+      "outcomes": {
+        "refused before display": 100
+      },
+      "reasons": {
+        "commitment_root_disagreement": 100
+      },
+      "trials": 100
+    }
+  ]
+}

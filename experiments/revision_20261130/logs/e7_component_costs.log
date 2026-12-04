@@ -1,0 +1,316 @@
+{
+  "compute": [
+    {
+      "canonicalization_us": {
+        "mean": 58.175025,
+        "median": 50.525000000000006,
+        "n": 200,
+        "p95": 83.77
+      },
+      "complexity": "flat",
+      "intent_bytes": 328,
+      "operation_us": {
+        "mean": 175.80538,
+        "median": 144.7905,
+        "n": 200,
+        "p95": 204.149
+      },
+      "parameter_count": 5,
+      "samples": 200,
+      "signature_us": {
+        "mean": 48.191935,
+        "median": 24.5685,
+        "n": 200,
+        "p95": 45.077
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 68.584745,
+        "median": 64.5275,
+        "n": 200,
+        "p95": 82.541
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 77.723325,
+        "median": 72.012,
+        "n": 200,
+        "p95": 105.556
+      },
+      "complexity": "nested",
+      "intent_bytes": 404,
+      "operation_us": {
+        "mean": 174.835675,
+        "median": 166.9305,
+        "n": 200,
+        "p95": 218.656
+      },
+      "parameter_count": 5,
+      "samples": 200,
+      "signature_us": {
+        "mean": 26.965585,
+        "median": 23.964,
+        "n": 200,
+        "p95": 41.427
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 69.48589,
+        "median": 64.154,
+        "n": 200,
+        "p95": 83.015
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 97.9333,
+        "median": 88.717,
+        "n": 200,
+        "p95": 133.622
+      },
+      "complexity": "flat",
+      "intent_bytes": 688,
+      "operation_us": {
+        "mean": 193.89435,
+        "median": 181.94,
+        "n": 200,
+        "p95": 248.709
+      },
+      "parameter_count": 20,
+      "samples": 200,
+      "signature_us": {
+        "mean": 27.67647,
+        "median": 24.278,
+        "n": 200,
+        "p95": 44.194
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 67.53152,
+        "median": 64.40700000000001,
+        "n": 200,
+        "p95": 82.023
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 146.994435,
+        "median": 137.97500000000002,
+        "n": 200,
+        "p95": 202.908
+      },
+      "complexity": "nested",
+      "intent_bytes": 764,
+      "operation_us": {
+        "mean": 252.170195,
+        "median": 236.9555,
+        "n": 200,
+        "p95": 321.194
+      },
+      "parameter_count": 20,
+      "samples": 200,
+      "signature_us": {
+        "mean": 31.62338,
+        "median": 29.563499999999998,
+        "n": 200,
+        "p95": 51.788
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 72.63571,
+        "median": 69.4805,
+        "n": 200,
+        "p95": 88.509
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 205.42035,
+        "median": 187.308,
+        "n": 200,
+        "p95": 295.435
+      },
+      "complexity": "flat",
+      "intent_bytes": 1408,
+      "operation_us": {
+        "mean": 315.00926,
+        "median": 290.46450000000004,
+        "n": 200,
+        "p95": 414.237
+      },
+      "parameter_count": 50,
+      "samples": 200,
+      "signature_us": {
+        "mean": 34.46561,
+        "median": 30.565,
+        "n": 200,
+        "p95": 47.149
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 74.311285,
+        "median": 66.265,
+        "n": 200,
+        "p95": 95.831
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 207.666095,
+        "median": 199.88549999999998,
+        "n": 200,
+        "p95": 240.556
+      },
+      "complexity": "nested",
+      "intent_bytes": 1484,
+      "operation_us": {
+        "mean": 307.5254,
+        "median": 299.5105,
+        "n": 200,
+        "p95": 351.654
+      },
+      "parameter_count": 50,
+      "samples": 200,
+      "signature_us": {
+        "mean": 29.738685,
+        "median": 28.415,
+        "n": 200,
+        "p95": 45.188
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 69.378585,
+        "median": 65.3,
+        "n": 200,
+        "p95": 84.328
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 357.47067,
+        "median": 327.3055,
+        "n": 200,
+        "p95": 436.759
+      },
+      "complexity": "flat",
+      "intent_bytes": 2608,
+      "operation_us": {
+        "mean": 468.81971,
+        "median": 434.09349999999995,
+        "n": 200,
+        "p95": 579.719
+      },
+      "parameter_count": 100,
+      "samples": 200,
+      "signature_us": {
+        "mean": 37.206865,
+        "median": 32.022,
+        "n": 200,
+        "p95": 60.205
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 73.244635,
+        "median": 68.51599999999999,
+        "n": 200,
+        "p95": 93.475
+      }
+    },
+    {
+      "canonicalization_us": {
+        "mean": 344.397705,
+        "median": 333.51,
+        "n": 200,
+        "p95": 375.719
+      },
+      "complexity": "nested",
+      "intent_bytes": 2684,
+      "operation_us": {
+        "mean": 445.020015,
+        "median": 434.8415,
+        "n": 200,
+        "p95": 476.431
+      },
+      "parameter_count": 100,
+      "samples": 200,
+      "signature_us": {
+        "mean": 31.896255,
+        "median": 30.4805,
+        "n": 200,
+        "p95": 43.379
+      },
+      "verification_failures": 0,
+      "verification_us": {
+        "mean": 67.988095,
+        "median": 65.98949999999999,
+        "n": 200,
+        "p95": 81.941
+      }
+    }
+  ],
+  "concurrency": [
+    {
+      "operation_us": {
+        "mean": 253.561674,
+        "median": 237.0035,
+        "n": 500,
+        "p95": 295.371
+      },
+      "operations": 500,
+      "throughput_ops_per_second": 3626.856971623938,
+      "verification_failures": 0,
+      "wall_seconds": 0.13786041299999852,
+      "workers": 1
+    },
+    {
+      "operation_us": {
+        "mean": 2359.078148,
+        "median": 2217.6105,
+        "n": 500,
+        "p95": 4894.739
+      },
+      "operations": 500,
+      "throughput_ops_per_second": 3952.986686596202,
+      "verification_failures": 0,
+      "wall_seconds": 0.1264866390001771,
+      "workers": 10
+    },
+    {
+      "operation_us": {
+        "mean": 3450.921306,
+        "median": 2814.932,
+        "n": 500,
+        "p95": 8424.909
+      },
+      "operations": 500,
+      "throughput_ops_per_second": 4049.178307136014,
+      "verification_failures": 0,
+      "wall_seconds": 0.12348184299980858,
+      "workers": 50
+    },
+    {
+      "operation_us": {
+        "mean": 3322.346568,
+        "median": 2883.0860000000002,
+        "n": 500,
+        "p95": 7399.873
+      },
+      "operations": 500,
+      "throughput_ops_per_second": 3844.5592708316135,
+      "verification_failures": 0,
+      "wall_seconds": 0.1300539190001473,
+      "workers": 100
+    }
+  ],
+  "evidence_class": "valid_signature_microbenchmark_and_modeled_expiry_policy",
+  "expiry": {
+    "cells": 33,
+    "exact_boundary_acceptances": 3,
+    "false_rejections": 0,
+    "policy_rejections": 15
+  },
+  "run_id": "revision-20261130",
+  "security_rates": "FAR and ASR not measured; no adversarial proofs submitted",
+  "timing_endpoint": "local canonicalization, signing, and verification; no human or network delay"
+}

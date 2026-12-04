@@ -1,0 +1,48 @@
+Core (earlier work)                                        protocol_executable                              verified        9 steps     1.23 s  ok
+Core (earlier work)                                        no_execution_without_matching_intent             verified        7 steps     0.73 s  ok
+Core (earlier work)                                        nonce_freshness                                  verified        3 steps      0.7 s  ok
+Core (earlier work)                                        replay_resistance                                verified       10 steps     0.66 s  ok
+Core (earlier work)                                        intent_non_transferability                       verified       14 steps      0.7 s  ok
+Core (earlier work)                                        context_confinement                              verified        5 steps     0.85 s  ok
+Core (earlier work)                                        session_compromise_does_not_imply_execution      verified        8 steps     0.76 s  ok
+Core (earlier work)                                        action_substitution_impossibility                verified        5 steps     0.68 s  ok
+Referent-State Integrity                                   legacy_executable                                verified       13 steps     2.28 s  ok
+Referent-State Integrity                                   rsi_executable                                   verified       16 steps     1.84 s  ok
+Referent-State Integrity                                   legacy_vulnerable_to_referent_substitution       verified       15 steps     1.51 s  ok
+Referent-State Integrity                                   rsi_accept_uses_committed_version                verified       12 steps     1.05 s  ok
+Referent-State Integrity                                   superseded_version_never_read                    verified       74 steps     1.88 s  ok
+Referent-State Integrity                                   rsi_prevents_referent_substitution               verified        2 steps     0.79 s  ok
+k-of-n Confinement                                         k1_executable                                    verified        4 steps     0.28 s  ok
+k-of-n Confinement                                         k2_executable                                    verified        6 steps      0.3 s  ok
+k-of-n Confinement                                         k1_vulnerable_to_single_root_compromise          verified        7 steps     0.31 s  ok
+k-of-n Confinement                                         k2_resists_single_root_compromise                verified        9 steps     0.29 s  ok
+k-of-n Confinement                                         k2_never_signs_substituted_value                 verified        7 steps     0.28 s  ok
+Full-lifecycle composition                                 pipeline_executable                              verified       16 steps     5.79 s  ok
+Full-lifecycle composition                                 full_lifecycle_non_reconstitution                verified       17 steps     0.45 s  ok
+Full-lifecycle composition                                 weak_pipeline_vulnerable_to_single_compromise    verified        8 steps     0.56 s  ok
+Composition, two actions                                   pipeline_executable                              verified       16 steps    49.71 s  ok
+Composition, two actions                                   full_lifecycle_non_reconstitution                verified       18 steps      0.5 s  ok
+Composition, two actions                                   combined_adversary_reachable                     verified       16 steps    105.3 s  ok
+Composition, two actions, agreement removed                pipeline_executable                              verified       16 steps     7.01 s  ok
+Composition, two actions, agreement removed                full_lifecycle_non_reconstitution                falsified      16 steps      2.4 s  ok
+Composition, two actions, agreement removed                noagree_attack_shape                             verified       16 steps     1.88 s  ok
+Composition, one action, re-check removed                  pipeline_executable                              verified       16 steps     5.05 s  ok
+Composition, one action, re-check removed                  full_lifecycle_non_reconstitution                falsified      16 steps     5.48 s  ok
+Composition, one action, re-check removed                  norsi_attack_shape                               verified       32 steps    102.1 s  ok
+Composition, three actions                                 pipeline_executable                              verified       16 steps    80.77 s  ok
+Composition, three actions                                 full_lifecycle_non_reconstitution                falsified      16 steps     8.84 s  ok
+Composition, two actions, fresh mutation, agreement removed pipeline_executable                              verified       16 steps     6.96 s  ok
+Composition, two actions, fresh mutation, agreement removed full_lifecycle_non_reconstitution                verified       15 steps     0.45 s  ok
+Atomic referent binding                                    executable                                       verified       10 steps     5.66 s  ok
+Atomic referent binding                                    single_execution                                 verified       23 steps     0.83 s  ok
+Atomic referent binding                                    resource_origin                                  verified       30 steps     0.97 s  ok
+Atomic referent binding                                    version_origin                                   verified       30 steps     0.98 s  ok
+Atomic referent binding                                    key_secrecy                                      verified        5 steps     0.81 s  ok
+Atomic referent binding                                    approval_origin                                  verified        5 steps     0.81 s  ok
+Atomic referent binding                                    signature_origin                                 verified       12 steps     0.92 s  ok
+Atomic referent binding                                    causal_authorization                             verified        6 steps     0.91 s  ok
+Atomic referent binding                                    retired_version_not_read                         verified       31 steps     0.97 s  ok
+Atomic referent binding                                    no_execution_after_version_change                verified        3 steps     0.62 s  ok
+Atomic binding, signature check removed                    causal_authorization                             falsified      78 steps     2.74 s  ok
+Atomic binding, live-version guard removed                 no_execution_after_version_change                falsified     113 steps     2.87 s  ok
+all outcomes as expected

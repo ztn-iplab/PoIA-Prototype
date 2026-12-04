@@ -1,0 +1,28 @@
+{
+  "approval_time": "excluded",
+  "concurrency": [
+    1,
+    5,
+    10,
+    20,
+    40,
+    80,
+    120,
+    160,
+    200
+  ],
+  "configurations": [
+    "poia_webauthn_p256",
+    "poia_zt_p256"
+  ],
+  "experiment": "verifier_scalability_summary",
+  "git_status_entries": 0,
+  "nonce_backend": "memory",
+  "operations_per_cell": 1000,
+  "repeats_per_cell": 1,
+  "repository_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "run_id": "revision-20261130",
+  "runner_sha256": "a5e1c2648faba48df95f4e966ff405ddfe8bf032a398cfb5db376b85a1c7264b",
+  "track_c_runner_sha256": "39164b028c657228fd61a45c79c8a853e806f1cf8a764b50d422037d1d8bc6a7",
+  "workload": "accept"
+}

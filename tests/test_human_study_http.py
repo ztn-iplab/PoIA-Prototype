@@ -176,7 +176,7 @@ class HumanStudyHTTPTests(unittest.TestCase):
             self.assertEqual(unsigned_denial.status_code, 401)
             self.assertIn("Run a participant trial", console.text)
             self.assertEqual(rendered.status_code, 200)
-            self.assertEqual(rendered.json()["intent"]["scope"]["amount"], 1000)
+            self.assertEqual(rendered.json()["intent"]["scope"]["amount"], "1000.00")
             self.assertEqual(rendered.json()["signing_backend"], "webauthn")
             self.assertEqual(zt_rendered.json()["signing_backend"], "zt_authenticator")
             self.assertEqual(wrong_backend.status_code, 409)

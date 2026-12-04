@@ -1,0 +1,22 @@
+{
+  "contains_reusable_proofs": false,
+  "events_per_mode": 200,
+  "field_scores": 2800,
+  "fields": [
+    "principal",
+    "action",
+    "scope",
+    "time",
+    "context",
+    "proof",
+    "rationale"
+  ],
+  "preregistration_sha256": "ecf4b827b2b85f7e09c00b3591222877f46496f94f591570bcf8c9ddf2b0dc25",
+  "python_version": "3.10.20",
+  "reconstruction_records": 400,
+  "repository_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "repository_dirty": false,
+  "run_id": "revision-20261130",
+  "runner_sha256": "2238f24fc64d893df02f619eb24a78372d19719e6b0ae8605eba04dd58472a06",
+  "tree_clean": true
+}

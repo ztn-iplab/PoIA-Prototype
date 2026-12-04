@@ -183,7 +183,7 @@ class PoIAExecutionHTTPTests(unittest.TestCase):
                 )
                 delegation_start = client.post(
                     "/api/poia/experiment/delegation/start",
-                    json={"scope": {"object_id": "ledger-object-1", "amount": 25.0}},
+                    json={"scope": {"object_id": "ledger-object-1", "amount": 25.0, "currency": "USD"}},
                 )
                 delegation_intent_id = delegation_start.json()["intent_id"]
                 poia_store.approve_proof(
@@ -270,9 +270,9 @@ class PoIAExecutionHTTPTests(unittest.TestCase):
             tamper_artifact = next(
                 artifact
                 for artifact in artifacts
-                if artifact["requested_intent"]["scope"].get("amount") == 700.0
+                if artifact["requested_intent"]["scope"].get("amount") in (700.0, "700.00")
             )
-            self.assertEqual(tamper_artifact["approved_intent"]["scope"]["amount"], 100.0)
+            self.assertEqual(tamper_artifact["approved_intent"]["scope"]["amount"], "100.00")
             self.assertEqual(tamper_artifact["requested_intent"]["scope"]["amount"], 700.0)
 
 

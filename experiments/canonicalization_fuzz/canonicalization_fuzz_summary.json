@@ -1,0 +1,86 @@
+{
+  "examples_per_property": 5000,
+  "seeded": "hypothesis derandomize=True",
+  "total_examples": 35601,
+  "total_checks": 76195,
+  "total_failures": 0,
+  "properties": [
+    {
+      "property": "D1",
+      "description": "Four JCS serializers agree (ours, rfc8785, Rundgren Python, Erdtman JS)",
+      "examples": 5000,
+      "checks": 8013,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 155.29
+    },
+    {
+      "property": "D2",
+      "description": "Our NFC+JCS equals ICU NFC + Erdtman JCS, across Unicode 13 and 17; the only allowed difference is a documented stricter rejection by ours",
+      "examples": 5000,
+      "checks": 5000,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 156.53,
+      "stricter_rule_rejections": 3493
+    },
+    {
+      "property": "P1",
+      "description": "Idempotence: re-encoding parsed canonical bytes gives the same bytes",
+      "examples": 5000,
+      "checks": 2745,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 148.85
+    },
+    {
+      "property": "P2",
+      "description": "Equivalent encodings collapse: key order, NFD text, JSON whitespace/escapes",
+      "examples": 5307,
+      "checks": 8013,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 155.1
+    },
+    {
+      "property": "P3",
+      "description": "Different values stay different (one leaf changed, incl. confusables; null vs absent)",
+      "examples": 5142,
+      "checks": 4682,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 168.48
+    },
+    {
+      "property": "P4",
+      "description": "Duplicate keys in JSON text are rejected (also when equal only after NFC)",
+      "examples": 5152,
+      "checks": 2684,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 139.24
+    },
+    {
+      "property": "P5",
+      "description": "Money: one form per amount; malformed or over-precise spellings rejected",
+      "examples": 5000,
+      "checks": 45058,
+      "failures": 0,
+      "counterexample": null,
+      "seconds": 6.63
+    }
+  ],
+  "environment": {
+    "python": "3.10.20",
+    "python_unicodedata": "13.0.0",
+    "hypothesis": "6.168.5",
+    "rfc8785": "0.1.4",
+    "rundgren_reference": "third_party/jcs_rundgren (cyberphone/json-canonicalization)",
+    "erdtman_canonicalize": "2.0.0",
+    "node": "22.23.4",
+    "icu": "78.3",
+    "icu_unicode": "17.0",
+    "machine": "x86_64",
+    "system": "Linux"
+  }
+}

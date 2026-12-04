@@ -1,0 +1,174 @@
+{
+  "environment": {
+    "chromium": "Playwright 1.63.0 bundled Chromium",
+    "commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpus": 2,
+    "machine": "x86_64",
+    "maude": "3.5.1",
+    "memory_gb": 7.8,
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.10.20",
+    "started_at": 1796041622,
+    "tamarin": "tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023",
+    "working_tree_clean": true
+  },
+  "steps": {
+    "canonicalization_fuzz": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_canonicalization_fuzz.py --examples 5000",
+      "duration_s": 930.4,
+      "exit_status": 0
+    },
+    "confirmation_baseline": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_confirmation_baseline.py",
+      "duration_s": 22.8,
+      "exit_status": 0
+    },
+    "control_attack_always_accept": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/_attack_harness_mutation_wrapper.py",
+      "duration_s": 0.3,
+      "exit_status": 2
+    },
+    "control_attack_always_reject": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/_attack_harness_mutation_wrapper.py",
+      "duration_s": 0.3,
+      "exit_status": 2
+    },
+    "control_fc_no_normalization": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/_functional_correctness_mutation_wrapper.py",
+      "duration_s": 4.2,
+      "exit_status": 1
+    },
+    "e1_exact_binding": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_manuscript_e1.py --trials 200 --run-id e1-revision-20261130",
+      "duration_s": 1.6,
+      "exit_status": 0
+    },
+    "e2_e4_misuse_robustness": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_manuscript_rq2.py --trials 200 --run-id rq2-revision-20261130",
+      "duration_s": 2.8,
+      "exit_status": 0
+    },
+    "e2e_lifecycle": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_e2e_lifecycle.py",
+      "duration_s": 154.9,
+      "exit_status": 0
+    },
+    "e3_cross_domain": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_manuscript_rq3.py --trials 200 --run-id rq3-revision-20261130",
+      "duration_s": 2.5,
+      "exit_status": 0
+    },
+    "e5_oauth_api": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_oauth_api_integration.py --run-id revision-20261130 --trials 200 --out-dir experiments/revision_20261130/oauth_api_integration",
+      "duration_s": 20.8,
+      "exit_status": 0
+    },
+    "e5_topologies": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_track_c_distributed.py --run-id revision-20261130 --out-dir experiments/revision_20261130/track_c",
+      "duration_s": 24.6,
+      "exit_status": 0
+    },
+    "e6_lifecycle_gates": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_lifecycle_resilience_harness.py --out-dir experiments/revision_20261130/lifecycle_resilience",
+      "duration_s": 2.0,
+      "exit_status": 0
+    },
+    "e6b_independent_root": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_independent_root_harness.py --out-dir experiments/revision_20261130/independent_root",
+      "duration_s": 18.0,
+      "exit_status": 0
+    },
+    "e7_component_costs": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_sensitivity_analysis.py --run-id revision-20261130 --out-dir experiments/revision_20261130/sensitivity_analysis",
+      "duration_s": 1.1,
+      "exit_status": 0
+    },
+    "e7_live_approval_reanalysis": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/analyze_live_approval_timing.py --poia-csv experiments/live_approval_20260910/poia_experiments_live.csv --out-dir experiments/revision_20261130/live_approval --no-figure",
+      "duration_s": 0.2,
+      "exit_status": 0
+    },
+    "e7_throughput_figure": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/make_throughput_figure.py --matrix-dir experiments/revision_20261130/p256_matrix --out experiments/revision_20261130/verification_throughput.pdf",
+      "duration_s": 1.0,
+      "exit_status": 0
+    },
+    "e7_throughput_matrix": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_throughput_matrix.py --out-dir experiments/revision_20261130/p256_matrix",
+      "duration_s": 301.0,
+      "exit_status": 0
+    },
+    "e7_verifier_throughput": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_verifier_scalability_summary.py --run-id revision-20261130 --out-dir experiments/revision_20261130/verifier_scalability",
+      "duration_s": 4.2,
+      "exit_status": 0
+    },
+    "e8_auditability": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_auditability_experiment.py --run-id revision-20261130 --events 200 --out-dir experiments/revision_20261130/auditability",
+      "duration_s": 0.1,
+      "exit_status": 0
+    },
+    "formal_statistics": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_formal_statistics.py",
+      "duration_s": 422.4,
+      "exit_status": 0
+    },
+    "functional_correctness": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/measure_functional_correctness.py --trials 200 --out-dir experiments/revision_20261130/functional_correctness",
+      "duration_s": 14.9,
+      "exit_status": 0
+    },
+    "malicious_extension": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_malicious_extension.py",
+      "duration_s": 222.2,
+      "exit_status": 0
+    },
+    "original_request_binding": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_original_request_binding_experiment.py --run-id revision-20261130 --out-dir experiments/revision_20261130/original_request_binding",
+      "duration_s": 29.6,
+      "exit_status": 0
+    },
+    "root_isolation": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_root_isolation_harness.py",
+      "duration_s": 32.8,
+      "exit_status": 0
+    },
+    "schema_representation": {
+      "as_expected": true,
+      "command": ".venv/bin/python scripts/run_usability_structured_analysis.py --run-id revision-20261130 --out-dir experiments/revision_20261130/usability_structured",
+      "duration_s": 0.1,
+      "exit_status": 0
+    },
+    "tests": {
+      "as_expected": true,
+      "command": ".venv/bin/python -m pytest -q -p no:cacheprovider",
+      "duration_s": 17.9,
+      "exit_status": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+D1: 5000 examples, 8013 checks, ok
+D2: 5000 examples, 5000 checks, ok
+P1: 5000 examples, 2745 checks, ok
+P2: 5307 examples, 8013 checks, ok
+P3: 5142 examples, 4682 checks, ok
+P4: 5152 examples, 2684 checks, ok
+P5: 5000 examples, 45058 checks, ok
+{"total_examples": 35601, "total_checks": 76195, "total_failures": 0}

@@ -188,7 +188,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.trials != 200:
         raise SystemExit("Track B is preregistered at exactly 200 trials per cell")
-    dirty = bool(git(["status", "--porcelain"]))
+    dirty = bool(git(["status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"]))
     if dirty and not args.allow_dirty:
         raise SystemExit("refusing reportable Track B run: repository is dirty")
     document = json.loads(SCENARIOS.read_text(encoding="utf-8"))

@@ -32,7 +32,7 @@ def authorized():
             conn.execute("INSERT INTO users (id,email,password_hash,created_at) VALUES (71,'durability@example.invalid','unused',0)")
             conn.execute("INSERT INTO accounts (id,user_id,account_type,balance,created_at) VALUES (81,71,'checking',1000,0)")
         store = DurablePoIA()
-        store.intents["test-intent"] = IntentRecord("test-intent", {"action": "transfer", "scope": {"amount": 10}, "context": {"user_id": 71}}, time.time())
+        store.intents["test-intent"] = IntentRecord("test-intent", {"action": "transfer", "scope": {"amount": 10, "currency": "USD"}, "context": {"user_id": 71}}, time.time())
         store.challenges["test-intent"] = ChallengeRecord("test-intent", "nonce", time.time() + 120)
         store.proofs["test-intent"] = ProofRecord("test-intent", "preverified-test-fixture", "approved", "", 0)
         yield store
@@ -206,7 +206,7 @@ def test_remote_commit_lost_response_and_restart_retry(authorized, tmp_path, mon
     ledger.init_db()
     client = DownstreamClient()
     client.secret = ledger.SHARED_SECRET
-    intent_id = create_poia_intent(action="ledger_post", scope={"object_id": "item", "amount": 10},
+    intent_id = create_poia_intent(action="ledger_post", scope={"object_id": "item", "amount": 10, "currency": "USD"},
         context={"user_id": 71, "rp_id": "poia-ledger", "on_behalf_of": "person-71"})
     assert poia_store.approve_proof(ProofRecord(intent_id, "preverified-test-fixture", "pending", "", 0), time.time())[0]
     body = poia_store.intents[intent_id].intent_body

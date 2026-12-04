@@ -19,6 +19,7 @@ from ..webauthn_utils import (
     load_credentials,
     webauthn_jsonify,
     webauthn_state_store,
+    without_unset,
 )
 
 router = APIRouter()
@@ -216,7 +217,7 @@ def webauthn_assertion_begin(request: Request) -> Response:
             "userVerification": options.user_verification,
             "timeout": options.timeout,
         }
-        return Response(content=json.dumps({"public_key": public_key_dict}), media_type="application/json")
+        return Response(content=json.dumps({"public_key": without_unset(public_key_dict)}), media_type="application/json")
     except Exception as exc:
         return Response(
             content=json.dumps({"error": "assertion_begin_failed"}),
@@ -314,7 +315,7 @@ def webauthn_reset_password_begin(payload: Dict[str, Any], request: Request) -> 
         "userVerification": options.user_verification,
         "timeout": options.timeout,
     }
-    return Response(content=json.dumps({"public_key": public_key_dict}), media_type="application/json")
+    return Response(content=json.dumps({"public_key": without_unset(public_key_dict)}), media_type="application/json")
 
 
 @router.post("/webauthn/reset-totp-begin")
@@ -346,7 +347,7 @@ def webauthn_reset_totp_begin(payload: Dict[str, Any], request: Request) -> Resp
         "userVerification": options.user_verification,
         "timeout": options.timeout,
     }
-    return Response(content=json.dumps({"public_key": public_key_dict}), media_type="application/json")
+    return Response(content=json.dumps({"public_key": without_unset(public_key_dict)}), media_type="application/json")
 
 
 @router.post("/webauthn/reset-complete")

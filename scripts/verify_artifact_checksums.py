@@ -40,15 +40,22 @@ def entries(manifest: Path):
 
 
 def check(manifest: Path, base: Path):
-    """Return (ok, failures) for one manifest resolved against one base."""
-    failures = []
+    """Return (ok, failures, changed) for one manifest resolved against one base.
+
+    A recorded file inside the experiment package must still match. A recorded
+    repository file outside the package (the script a run used) is provenance:
+    if it was edited after the run, it is reported as changed, not as a failure.
+    """
+    failures, changed = [], []
+    package = manifest.parent
     for want, name in entries(manifest):
         target = base / name
         if not target.is_file():
             failures.append(f"{name}: missing")
         elif digest(target) != want:
-            failures.append(f"{name}: digest differs")
-    return not failures, failures
+            inside = package in target.resolve().parents or package.parent in target.resolve().parents
+            (failures if inside else changed).append(f"{name}: digest differs")
+    return not failures, failures, changed
 
 
 def main() -> int:
@@ -64,21 +71,26 @@ def main() -> int:
     for manifest in manifests:
         rel = manifest.relative_to(ROOT)
         count = sum(1 for _ in entries(manifest))
-        ok, _ = check(manifest, ROOT)
-        base = "repository root"
-        if not ok:
-            ok, failures = check(manifest, manifest.parent)
-            base = "package directory"
-        if ok:
+        result, first_failures = None, []
+        for base, label in ((ROOT, "repository root"), (manifest.parent, "package directory"),
+                            (manifest.parent.parent, "run directory")):
+            ok, failures, changed = check(manifest, base)
+            if ok:
+                result = (label, changed)
+                break
+            if not first_failures:
+                first_failures = failures
+        if result is not None:
+            label, changed = result
             verified += 1
             files += count
-            print(f"ok    {rel}  ({count} files, {base})")
+            note = f"; {len(changed)} recorded script(s) edited since this run" if changed else ""
+            print(f"ok    {rel}  ({count} files, {label}{note})")
         else:
-            broken.append((rel, failures))
+            broken.append((rel, first_failures))
             print(f"FAIL  {rel}")
-            for failure in failures:
+            for failure in first_failures:
                 print(f"        {failure}")
-
     print()
     print(f"{verified}/{len(manifests)} manifests verified, {files} files checked")
     if broken:

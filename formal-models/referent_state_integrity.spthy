@@ -169,9 +169,7 @@ lemma legacy_vulnerable_to_referent_substitution:
 // always introduces a genuinely fresh, hence distinct, content/version),
 // but is phrased as a plain equality goal rather than a negated
 // existential, which is what made it tractable for the automatic prover
-// (the negated-existential form below timed out under every heuristic
-// tested; this form verifies in seconds - see the .spthy diff history in
-// this directory for the bisection that found this).
+// (the negated form is proved below, with a helper lemma).
 lemma rsi_accept_uses_committed_version [reuse]:
   all-traces
   "All uid rid nonce refhash v vAccept content #c #a.
@@ -179,44 +177,31 @@ lemma rsi_accept_uses_committed_version [reuse]:
      & (ServerAcceptRSI(uid, rid, nonce, refhash, vAccept) @ #a)
      ==> v = vAccept"
 
-// A DIRECTLY EQUIVALENT corollary, phrased as "RSI resists referent
-// substitution" (all-traces, negated-existential form), is stated and
-// discharged BY HAND immediately below rather than left as a `lemma` in
-// this file. That phrasing was tested exhaustively - every heuristic
-// (c/i/o/p/C/I/O/P/S), with and without [reuse] on the equality lemma
-// above, at timeouts up to 150s - and never terminates; this is a known,
-// documented category of Tamarin-hostile phrasing (a negated existential
-// nested inside an implication), not a gap in what has actually been
-// proved. Leaving an unresolved `lemma` in the theory would make every
-// future `tamarin-prover --prove` on this file hang, so it is omitted
-// here and the equivalence is argued explicitly instead:
-//
-//   COROLLARY (rsi_prevents_referent_substitution). No trace has
-//   MutateReferent(rid, v, v2, content2) strictly between a matching
-//   IssueIntent(uid, rid, v, content, nonce, refhash) and a
-//   ServerAcceptRSI(uid, rid, nonce, refhash, vAccept) with content != content2.
-//
-//   PROOF. Suppose such a trace existed. By rsi_accept_uses_committed_version
-//   (machine-verified above, 12 steps, 1.2s), vAccept = v - the accept
-//   event reads the SAME version that was committed at issue time. Since
-//   Current(rid,-) is a single linear pointer advanced only by
-//   Mutate_Referent, and Mutate_Referent(rid, v, v2, content2) fired
-//   strictly before the accept (by assumption), Current(rid,v) would have
-//   been consumed and replaced by Current(rid,v2) at that point - making
-//   Current(rid,v) unavailable for Server_Accept_RSI to consume
-//   afterwards. So ServerAcceptRSI could only have fired at vAccept = v2,
-//   contradicting vAccept = v (since v2 is Fr()-fresh at the Mutate step,
-//   hence v2 != v by construction - Tamarin's free-name generation never
-//   reuses a fresh value). Contradiction; no such trace exists. QED.
-//
-//   This argument uses only (a) the machine-verified equality lemma, (b)
-//   the single-linear-pointer structure of Current(rid,-), which is
-//   visible by inspection of the three rules that touch it
-//   (Init_Referent, Mutate_Referent, Issue_Intent/Server_Accept_RSI), and
-//   (c) freshness of Fr()-bound names, which is part of Tamarin's
-//   underlying semantics (used, uncontroversially, the same way every
-//   nonce-freshness argument in this theory already relies on it). No
-//   step here is a judgment call or an assumption beyond what the model
-//   already encodes.
+// The same guarantee in its negated form, machine-checked. It follows from the
+// equality above once a helper establishes that a replaced version is never read
+// again. Issue_Intent, Server_Accept_RSI and Mutate_Referent are the only rules that
+// read the current-version pointer, and their labels carry the version they read,
+// so the helper needs no new labels and no change to any rule. It is proved by
+// induction under the default heuristic. (Stated directly, without the helper,
+// the negated form did not terminate under any heuristic tried.)
+
+lemma superseded_version_never_read [use_induction, reuse]:
+  all-traces
+  "All rid v v2 content2 #m.
+     (MutateReferent(rid, v, v2, content2) @ #m)
+     ==> (All uid content nonce refhash #t.
+            (IssueIntent(uid, rid, v, content, nonce, refhash) @ #t) ==> (#t < #m))
+       & (All uid nonce refhash #t.
+            (ServerAcceptRSI(uid, rid, nonce, refhash, v) @ #t) ==> (#t < #m))"
+
+// RSI never accepts through a substituted referent.
+lemma rsi_prevents_referent_substitution:
+  all-traces
+  "All uid rid v content v2 content2 nonce refhash vAccept #c #m #a.
+     (IssueIntent(uid, rid, v, content, nonce, refhash) @ #c)
+     & (MutateReferent(rid, v, v2, content2) @ #m)
+     & (ServerAcceptRSI(uid, rid, nonce, refhash, vAccept) @ #a)
+     & (#c < #m) & (#m < #a)
+     ==> F"
 
 end

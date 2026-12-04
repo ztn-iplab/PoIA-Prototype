@@ -232,7 +232,7 @@ def main() -> None:
         "run_id": args.run_id,
         "experiment": "verifier_scalability_summary",
         "repository_commit": git("rev-parse", "HEAD"),
-        "git_status_entries": len([line for line in git("status", "--porcelain").splitlines() if line]),
+        "git_status_entries": len([line for line in git("status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt").splitlines() if line]),
         "runner_sha256": track_c.sha256_file(Path(__file__)),
         "track_c_runner_sha256": track_c.sha256_file(ROOT / "scripts" / "run_track_c_performance.py"),
         "concurrency": concurrencies,

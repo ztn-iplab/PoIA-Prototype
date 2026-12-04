@@ -30,7 +30,7 @@ def write_manifest(root: Path, configuration: str = "poia_webauthn") -> Path:
 
 class TrackARecorderTests(unittest.TestCase):
     def test_sensitive_scope_values_are_pseudonymized(self) -> None:
-        safe = _safe_scope({"amount": 50, "account_number": "12345678"})
+        safe = _safe_scope({"amount": 50, "currency": "USD", "account_number": "12345678"})
         self.assertEqual(safe["amount"], 50)
         self.assertNotIn("12345678", safe["account_number"])
 
@@ -45,7 +45,7 @@ class TrackARecorderTests(unittest.TestCase):
                 intent_id="intent-1",
                 intent_body={
                     "action": "transfer",
-                    "scope": {"amount": 50, "external_account": "secret-value"},
+                    "scope": {"amount": 50, "currency": "USD", "external_account": "secret-value"},
                     "context": {"user_id": 9, "rp_id": "poia.local"},
                 },
                 nonce="raw-nonce",
@@ -96,7 +96,7 @@ class TrackARecorderTests(unittest.TestCase):
                 intent_id="intent-rejected",
                 intent_body={
                     "action": "transfer",
-                    "scope": {"amount": 50},
+                    "scope": {"amount": 50, "currency": "USD"},
                     "context": {"user_id": 9, "rp_id": "poia.local"},
                 },
                 nonce="nonce-rejected",

@@ -1,0 +1,223 @@
+{
+  "actions": [
+    {
+      "action": "beneficiary_add",
+      "max_ms": 6682.0,
+      "mean_ms": 5807.0,
+      "median_ms": 5698.5,
+      "method": "webauthn",
+      "min_ms": 5149.0,
+      "n": 4,
+      "p95_ms": 6551.5,
+      "p99_ms": 6655.9
+    },
+    {
+      "action": "beneficiary_edit",
+      "max_ms": 9753.0,
+      "mean_ms": 9753.0,
+      "median_ms": 9753.0,
+      "method": "webauthn",
+      "min_ms": 9753.0,
+      "n": 1,
+      "p95_ms": 9753.0,
+      "p99_ms": 9753.0
+    },
+    {
+      "action": "deposit",
+      "max_ms": 9734.0,
+      "mean_ms": 6620.862068965517,
+      "median_ms": 6206.0,
+      "method": "webauthn",
+      "min_ms": 4871.0,
+      "n": 29,
+      "p95_ms": 9229.199999999997,
+      "p99_ms": 9727.84
+    },
+    {
+      "action": "limit_change",
+      "max_ms": 9190.0,
+      "mean_ms": 6470.857142857143,
+      "median_ms": 6057.0,
+      "method": "webauthn",
+      "min_ms": 5187.0,
+      "n": 7,
+      "p95_ms": 8646.699999999999,
+      "p99_ms": 9081.339999999998
+    },
+    {
+      "action": "statement_export",
+      "max_ms": 8507.0,
+      "mean_ms": 6548.692307692308,
+      "median_ms": 6448.0,
+      "method": "webauthn",
+      "min_ms": 5212.0,
+      "n": 13,
+      "p95_ms": 8380.4,
+      "p99_ms": 8481.68
+    },
+    {
+      "action": "transfer",
+      "max_ms": 17663.0,
+      "mean_ms": 7083.2558139534885,
+      "median_ms": 6275.0,
+      "method": "webauthn",
+      "min_ms": 4716.0,
+      "n": 43,
+      "p95_ms": 13937.099999999995,
+      "p99_ms": 16465.159999999996
+    },
+    {
+      "action": "withdrawal",
+      "max_ms": 16558.0,
+      "mean_ms": 7634.125,
+      "median_ms": 6840.0,
+      "method": "webauthn",
+      "min_ms": 5137.0,
+      "n": 16,
+      "p95_ms": 13219.0,
+      "p99_ms": 15890.199999999999
+    },
+    {
+      "action": "beneficiary_add",
+      "max_ms": 39601.0,
+      "mean_ms": 10845.6875,
+      "median_ms": 8350.0,
+      "method": "zt_authenticator",
+      "min_ms": 1811.0,
+      "n": 16,
+      "p95_ms": 26671.75,
+      "p99_ms": 37015.149999999994
+    },
+    {
+      "action": "beneficiary_edit",
+      "max_ms": 3307.0,
+      "mean_ms": 3307.0,
+      "median_ms": 3307.0,
+      "method": "zt_authenticator",
+      "min_ms": 3307.0,
+      "n": 1,
+      "p95_ms": 3307.0,
+      "p99_ms": 3307.0
+    },
+    {
+      "action": "deposit",
+      "max_ms": 44481.0,
+      "mean_ms": 4086.5,
+      "median_ms": 2779.5,
+      "method": "zt_authenticator",
+      "min_ms": 1603.0,
+      "n": 82,
+      "p95_ms": 12156.300000000012,
+      "p99_ms": 23655.089999999942
+    },
+    {
+      "action": "limit_change",
+      "max_ms": 10865.0,
+      "mean_ms": 5995.125,
+      "median_ms": 4882.0,
+      "method": "zt_authenticator",
+      "min_ms": 1797.0,
+      "n": 8,
+      "p95_ms": 10649.05,
+      "p99_ms": 10821.81
+    },
+    {
+      "action": "statement_export",
+      "max_ms": 39544.0,
+      "mean_ms": 13706.0,
+      "median_ms": 11432.5,
+      "method": "zt_authenticator",
+      "min_ms": 1683.0,
+      "n": 8,
+      "p95_ms": 32816.649999999994,
+      "p99_ms": 38198.53
+    },
+    {
+      "action": "transfer",
+      "max_ms": 45405.0,
+      "mean_ms": 8574.707692307693,
+      "median_ms": 6355.0,
+      "method": "zt_authenticator",
+      "min_ms": 1778.0,
+      "n": 65,
+      "p95_ms": 31234.999999999975,
+      "p99_ms": 41699.399999999994
+    },
+    {
+      "action": "withdrawal",
+      "max_ms": 18864.0,
+      "mean_ms": 5115.03125,
+      "median_ms": 3063.5,
+      "method": "zt_authenticator",
+      "min_ms": 1544.0,
+      "n": 32,
+      "p95_ms": 13308.849999999995,
+      "p99_ms": 18126.200000000004
+    }
+  ],
+  "approval_rows_used": {
+    "webauthn": 113,
+    "zt_authenticator": 212
+  },
+  "baseline_comparability": "different endpoint; no end-to-end overhead ratio is estimated",
+  "event_counts": {
+    "approval_success": 113,
+    "intent_approve": 212,
+    "intent_created": 342,
+    "intent_deny": 8,
+    "intent_execute": 322,
+    "intent_expired": 6,
+    "intent_loaded": 342,
+    "passkey_assertion": 113,
+    "passkey_begin": 115,
+    "passkey_complete": 113,
+    "pending_served": 572,
+    "zt_auto_start": 227,
+    "zt_status_approved": 208,
+    "zt_status_denied": 1,
+    "zt_status_expired": 5
+  },
+  "evidence_class": "successful live approval intervals; not isolated signing or execution latency",
+  "invalid_timing_rows": {
+    "webauthn": 0,
+    "zt_authenticator": 0
+  },
+  "method_counts": {
+    "": 664,
+    "browser": 7,
+    "webauthn": 570,
+    "zt_authenticator": 1458
+  },
+  "source_csv": "experiments/live_approval_20260910/poia_experiments_live.csv",
+  "source_csv_sha256": "f081c7c7a6f40cbe7cf62f8915cd6afa7d3da9b51d70d2c6f35a50596ed61069",
+  "summaries": [
+    {
+      "endpoint": "server intent creation to recorded approval; protected execution excluded",
+      "label": "PoIA WebAuthn approval",
+      "max_ms": 17663.0,
+      "mean_ms": 6921.601769911505,
+      "median_ms": 6244.0,
+      "method": "webauthn",
+      "min_ms": 4716.0,
+      "n": 113,
+      "p95_ms": 10800.0,
+      "p99_ms": 16348.359999999991,
+      "source": "experiments/live_approval_20260910/poia_experiments_live.csv"
+    },
+    {
+      "endpoint": "server intent creation to recorded approval; protected execution excluded",
+      "label": "PoIA ZT-Authenticator approval",
+      "max_ms": 45405.0,
+      "mean_ms": 6559.325471698113,
+      "median_ms": 3318.5,
+      "method": "zt_authenticator",
+      "min_ms": 1544.0,
+      "n": 212,
+      "p95_ms": 20612.34999999999,
+      "p99_ms": 39613.46,
+      "source": "experiments/live_approval_20260910/poia_experiments_live.csv"
+    }
+  ],
+  "test_mode_approved_rows": 0,
+  "total_rows": 2699
+}

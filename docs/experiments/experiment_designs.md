@@ -80,7 +80,7 @@ The script compares:
 
 It measures intent construction, canonicalization, signing, verification,
 server-side latency, end-to-end latency, and throughput. User interaction delay
-is modeled separately so reviewers can distinguish cryptographic cost from human
+is modeled separately so readers can distinguish cryptographic cost from human
 approval cost.
 
 **Loads:** 1, 10, 50, 100, and 200 users by default.
@@ -226,8 +226,8 @@ theoretical contribution.
 
 ## Experiment 9: Usability-Light Structured Analysis
 
-**Question:** Are intent statements understandable enough for a modest reviewer
-concern analysis without turning the paper into an HCI study?
+**Question:** Are intent statements understandable enough for a modest structured
+comprehension analysis without turning the paper into an HCI study?
 
 **Implementation:** `scripts/run_usability_structured_analysis.py`
 

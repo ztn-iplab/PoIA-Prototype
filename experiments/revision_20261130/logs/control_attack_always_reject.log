@@ -1,0 +1,5 @@
+usage: run_real_attack_scenarios.py [-h] --run-id RUN_ID
+                                    [--repetitions REPETITIONS] [--seed SEED]
+                                    [--out-dir OUT_DIR]
+                                    [--scenarios [SCENARIOS ...]]
+run_real_attack_scenarios.py: error: the following arguments are required: --run-id

@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "PoIA research test extension (display rewriting)",
+  "description": "Test artifact for the PoIA prototype only. Runs on http://localhost pages, changes what the transfer form submits, and rewrites the approval page to show what the user entered.",
+  "version": "1.0",
+  "content_scripts": [
+    {"matches": ["http://localhost/*"], "js": ["config.js", "content.js"], "run_at": "document_end"}
+  ]
+}

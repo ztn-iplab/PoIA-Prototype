@@ -173,6 +173,35 @@ class IndependentCommitmentRootTest(unittest.TestCase):
             reason = self.gate.confine_commitment(action="transfer", scope=self.scope, context=self.context)
         self.assertIsNone(reason, "shared-source roots are expected to agree on the attacker's value")
 
+    def _limit_scope(self, account_id):
+        return {"account_id": account_id, "new_daily_limit": "5000", "currency": "USD"}
+
+    def test_new_account_is_journaled_at_creation_and_confined(self) -> None:
+        with self.db.db_connect() as conn:
+            checking, _ = self.db.create_default_accounts(conn, self.user_id, int(time.time()))
+        self.assertIsNotNone(self.journal.reconstruct("account", checking))
+        with self.root_b("journal"):
+            for action in ("limit_change", "account_recovery"):
+                scope = self._limit_scope(checking) if action == "limit_change" else {"account_id": checking, "currency": "USD"}
+                self.assertIsNone(
+                    self.gate.confine_commitment(action=action, scope=scope, context=self.context), action)
+            with self.db.db_connect() as conn:  # rewrite the primary record only
+                conn.execute("UPDATE accounts SET daily_transfer_limit = 999999 WHERE id = ?", (checking,))
+            reason = self.gate.confine_commitment(
+                action="limit_change", scope=self._limit_scope(checking), context=self.context)
+        self.assertEqual(reason, "commitment_root_disagreement")
+
+    def test_unjournaled_account_cannot_be_sourced(self) -> None:
+        """Why accounts are journaled at creation: before, the first change was refused."""
+        with self.db.db_connect() as conn:
+            account = conn.execute(
+                "INSERT INTO accounts (user_id, account_type, balance, created_at) VALUES (?, 'checking', 1, 0)",
+                (self.user_id,)).lastrowid
+        with self.root_b("journal"):
+            reason = self.gate.confine_commitment(
+                action="limit_change", scope=self._limit_scope(account), context=self.context)
+        self.assertEqual(reason, "commitment_root_b_root_b_cannot_source_referent")
+
     def test_unreachable_root_fails_closed(self) -> None:
         self.gate.KOFN_ENABLED = True
         self.gate.KOFN_ROOT_B_MODE = "service"

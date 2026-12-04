@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+
+from .intent_codec import loads_strict
 import os
 import time
 import urllib.error
@@ -34,8 +36,8 @@ class DownstreamClient:
         if len(raw) > cls.MAX_RESPONSE_BYTES:
             return None
         try:
-            decoded = json.loads(raw)
-        except json.JSONDecodeError:
+            decoded = loads_strict(raw)
+        except ValueError:  # malformed JSON or duplicate keys
             return None
         return decoded if isinstance(decoded, dict) else None
 

@@ -1,0 +1,6 @@
+{
+  "run_id": "rq2-revision-20261130",
+  "run_dir": "experiments/manuscript_20260824/runs/rq2-revision-20261130",
+  "attack_trials": 1400,
+  "robustness_trials": 2400
+}

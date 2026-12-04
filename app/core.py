@@ -10,9 +10,11 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from .commitment_confinement import confine_commitment
+from .commitment_confinement import agreed_commitment
 from .db import db_connect
-from .intent_codec import build_intent, canonical_json
+from .intent_codec import build_intent, canonical_json, loads_strict
+from .referents import content_digest, display_fields, project
+from .server_timing import timed
 from .model import ChallengeRecord, IntentRecord, ProofRecord
 from .durable_poia import DurablePoIA
 from .db import transaction
@@ -124,7 +126,7 @@ def original_request_binding_reason(intent_record: IntentRecord) -> Optional[str
     if original is None or original["intent_id"] != intent_record.intent_id:
         return "original_request_missing"
     try:
-        original_body = json.loads(original["canonical_body"])
+        original_body = loads_strict(original["canonical_body"])
     except (TypeError, ValueError):
         return "original_request_integrity_error"
     stored_hash = canonical_sha256(original_body)
@@ -182,71 +184,65 @@ class PoIACommitmentError(Exception):
 
 
 def beneficiary_row_content_hash(row: Any) -> str:
-    """Content hash for a beneficiary's current bank-transfer-relevant fields.
-    This is the referent Referent-State Integrity commits to at signing time and
-    re-verifies immediately before execution (Section V, formal-models/referent_state_integrity.spthy)."""
-    payload = {
-        "name": row["name"],
-        "bank": row["bank"],
-        "account_number": row["account_number"],
-    }
-    return hashlib.sha256(canonical_json(payload)).hexdigest()
+    """Digest of a beneficiary's projected fields (app/referents.py). Committed at
+    signing and re-verified in the execution transaction (Referent-State Integrity)."""
+    return content_digest("beneficiary", row)
 
 
 def account_row_content_hash(row: Any) -> str:
-    """Content hash for the account fields that `limit_change` and `account_recovery`
-    intents refer to (status, current daily transfer limit). Same role as
-    `beneficiary_row_content_hash`, for the account referent type."""
-    payload = {
-        "status": row["status"],
-        "daily_transfer_limit": row["daily_transfer_limit"],
-    }
-    return hashlib.sha256(canonical_json(payload)).hexdigest()
+    """Digest of an account's projected fields (owner, type, status, daily limit and
+    currency), the referent of `limit_change` and `account_recovery` intents."""
+    return content_digest("account", row)
 
 
-def compute_referent_commitments(action: str, scope: Dict[str, Any]) -> list:
-    """Snapshot the live content of anything this intent references by ID, so
-    execution can later re-verify it hasn't changed underneath the signed intent
-    (Referent-State Integrity). Returns an empty list for actions with no mutable
-    referent -- those are simply not exposed to a referent-substitution attack."""
-    commitments: list = []
-    if action == "transfer":
-        beneficiary_id = scope.get("beneficiary_id")
-        if beneficiary_id:
-            with db_connect() as conn:
-                beneficiary = conn.execute(
-                    "SELECT * FROM beneficiaries WHERE id = ?", (beneficiary_id,)
-                ).fetchone()
-            if beneficiary is not None:
-                commitments.append(
-                    {
-                        "type": "beneficiary",
-                        "id": beneficiary_id,
-                        "version": beneficiary["version"],
-                        "content_sha256": beneficiary_row_content_hash(beneficiary),
-                        "content": {key: beneficiary[key] for key in ("name", "bank", "account_number")},
-                    }
-                )
-    elif action in {"limit_change", "account_recovery"}:
-        account_id = scope.get("account_id")
-        if account_id:
-            with db_connect() as conn:
-                account = conn.execute(
-                    "SELECT * FROM accounts WHERE id = ?", (account_id,)
-                ).fetchone()
-            if account is not None:
-                commitments.append(
-                    {
-                        "type": "account",
-                        "id": account_id,
-                        "version": account["version"],
-                        "content_sha256": account_row_content_hash(account),
-                        "content": {key: account[key] for key in ("status", "daily_transfer_limit")},
-                    }
-                )
-    return commitments
+def compute_referent_commitments(
+    action: str, scope: Dict[str, Any], agreed: Optional[Dict[str, Any]] = None
+) -> list:
+    """The referent commitments an intent carries for Referent-State Integrity.
+
+    With ``agreed`` (the value the commitment roots agreed on), each commitment is
+    built from that value alone: no further read, so nothing written after agreement
+    can be committed unchecked. Without it, the referent is read once (callers that
+    do not run the commitment gate). Returns an empty list for actions with no
+    mutable referent."""
+    wanted = _referent_wanted(action, scope)
+    if wanted is None:
+        return []
+    referent_type, referent_id, agreed_key = wanted
+    if agreed is not None:
+        versioned = agreed.get(agreed_key)
+        if not isinstance(versioned, dict) or "version" not in versioned:
+            return []
+        content = {k: v for k, v in versioned.items() if k != "version"}
+        version = versioned["version"]
+    else:
+        table = "beneficiaries" if referent_type == "beneficiary" else "accounts"
+        with db_connect() as conn:
+            row = conn.execute(f"SELECT * FROM {table} WHERE id = ?", (referent_id,)).fetchone()
+        if row is None:
+            return []
+        content = project(referent_type, row)
+        version = row["version"]
+    return [
+        {
+            "type": referent_type,
+            "id": referent_id,
+            "version": version,
+            "content_sha256": hashlib.sha256(canonical_json(content)).hexdigest(),
+            "content": content,
+        }
+    ]
 
 
+def _referent_wanted(action: str, scope: Dict[str, Any]):
+    if action == "transfer" and scope.get("beneficiary_id"):
+        return "beneficiary", scope["beneficiary_id"], "to"
+    if action in {"limit_change", "account_recovery"} and scope.get("account_id"):
+        return "account", scope["account_id"], "account"
+    return None
+
+
+@timed("referent")
 def verify_referent_commitments(intent_body: Dict[str, Any], *, conn=None) -> Optional[str]:
     """Referent-State Integrity execution gate (D_RSI). Re-reads every referent this
     intent committed to at signing time and requires its content hash to still match.
@@ -296,8 +292,24 @@ def verify_referent_commitments(intent_body: Dict[str, Any], *, conn=None) -> Op
     return None
 
 
+def create_poia_intent(**kwargs) -> str:
+    """Create a pending intent, or raise PoIACommitmentError if the commitment roots
+    do not agree. The refusal is recorded after the intent's transaction has rolled
+    back; recorded inside it, the audit entry would be rolled back with it."""
+    try:
+        return _create_poia_intent(**kwargs)
+    except PoIACommitmentError as exc:
+        context = kwargs.get("context")
+        user_id = context.get("user_id") if isinstance(context, dict) else None
+        log_audit(user_id, "commitment_confinement_refused", f"action={kwargs.get('action')} reason={exc}")
+        log_poia_event(event="intent_create", user_id=user_id, action=kwargs.get("action"),
+                       rp_id=context.get("rp_id") if isinstance(context, dict) else None,
+                       status="denied", reason=str(exc))
+        raise
+
+
 @transaction()
-def create_poia_intent(
+def _create_poia_intent(
     *,
     action: str,
     scope: Dict[str, Any],
@@ -307,21 +319,22 @@ def create_poia_intent(
 ) -> str:
     # k-of-n Independent Commitment Confinement (D_Kk): refuse to commit rather than
     # sign whatever a single component reports, if the independent roots disagree.
-    confinement_reason = confine_commitment(action=action, scope=scope, context=context)
+    confinement_reason, agreed = agreed_commitment(action=action, scope=scope, context=context)
     if confinement_reason:
-        log_audit(
-            context.get("user_id") if isinstance(context, dict) else None,
-            "commitment_confinement_refused",
-            f"action={action} reason={confinement_reason}",
-        )
         raise PoIACommitmentError(confinement_reason)
 
-    # Referent-State Integrity (D_RSI): snapshot the live content of anything this
-    # intent references by ID now, so execution can re-verify it later.
+    # Referent-State Integrity (D_RSI): commit the referent exactly as the roots
+    # agreed on it, so execution can re-verify it later. The same content is put in
+    # the signed scope in a form a person can check (name, bank, account number;
+    # account, status, current limit), so what is shown is what the digest covers.
     context = dict(context)
-    referent_commitments = compute_referent_commitments(action, scope)
+    referent_commitments = compute_referent_commitments(action, scope, agreed=agreed)
     if referent_commitments:
         context["referent_commitments"] = referent_commitments
+        if original_request_body is None:
+            scope = dict(scope)
+            for commitment in referent_commitments:
+                scope.update(display_fields(commitment["type"], commitment["content"], commitment["id"]))
 
     intent_id = secrets.token_urlsafe(12)
     intent_body = json.loads(

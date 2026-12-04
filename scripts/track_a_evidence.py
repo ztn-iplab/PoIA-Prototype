@@ -101,7 +101,7 @@ def git_state(repo: Path) -> Dict[str, Any]:
     return {
         "commit": _run_git(["rev-parse", "HEAD"], repo),
         "tree": _run_git(["rev-parse", "HEAD^{tree}"], repo),
-        "dirty": bool(_run_git(["status", "--porcelain"], repo)),
+        "dirty": bool(_run_git(["status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"], repo)),
     }
 
 

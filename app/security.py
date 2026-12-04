@@ -12,6 +12,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
+from .server_timing import timed
 from .settings import MFA_OTP_PEPPER, SMTP_FROM, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_USER
 
 
@@ -71,6 +72,7 @@ def hash_recovery_code(code: str) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+@timed("signature")
 def verify_p256_signature(public_key_b64: str, message: bytes, signature_b64: str) -> bool:
     try:
         public_key_bytes = base64.b64decode(public_key_b64)

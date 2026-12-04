@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 
 from .security import hash_password, verify_password
+from .server_timing import span
 from .settings import ADMIN_EMAIL, ADMIN_PASSWORD, DB_PATH
 
 _transaction_connection = ContextVar("poia_transaction_connection", default=None)
@@ -51,7 +52,8 @@ class ManagedConnection(sqlite3.Connection):
 
     def __exit__(self, exc_type, exc_value, traceback):
         try:
-            return super().__exit__(exc_type, exc_value, traceback)
+            with span("commit"):
+                return super().__exit__(exc_type, exc_value, traceback)
         finally:
             self.close()
 
@@ -445,6 +447,12 @@ def init_db() -> None:
             conn.execute("ALTER TABLE beneficiaries ADD COLUMN updated_at INTEGER")
         except sqlite3.OperationalError:
             pass
+        try:
+            # Outside the referent projection: set on every transfer to the
+            # beneficiary without changing its version (see app/referents.py).
+            conn.execute("ALTER TABLE beneficiaries ADD COLUMN last_used_at INTEGER")
+        except sqlite3.OperationalError:
+            pass
         conn.execute(
             "UPDATE beneficiaries SET updated_at = created_at WHERE updated_at IS NULL"
         )
@@ -521,3 +529,22 @@ def init_db() -> None:
             pass
 
     ensure_admin()
+
+
+def create_default_accounts(conn, user_id: int, created_at: int) -> list:
+    """Open a new user's checking and savings accounts and journal them.
+
+    The independent commitment root reads only the referent journal, so an account
+    must be journaled when it is created, not first when it first changes; otherwise
+    that root cannot source it and the gate refuses the account's first limit change."""
+    from . import referent_journal  # imported here to avoid an import cycle
+
+    ids = []
+    for account_type, balance in (("checking", 2500.0), ("savings", 5000.0)):
+        cursor = conn.execute(
+            "INSERT INTO accounts (user_id, account_type, balance, created_at) VALUES (?, ?, ?, ?)",
+            (user_id, account_type, balance, created_at),
+        )
+        referent_journal.record_account(conn, cursor.lastrowid)
+        ids.append(cursor.lastrowid)
+    return ids

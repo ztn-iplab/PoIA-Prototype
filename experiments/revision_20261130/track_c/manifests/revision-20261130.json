@@ -1,0 +1,25 @@
+{
+  "host": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.10.20"
+  },
+  "outage_samples": 200,
+  "preregistration_sha256": "0cb8317b4d2c0f6445465ae348e4629508f151a3ccd9a3fdcc8a2616d40bc101",
+  "recovery_samples": 200,
+  "repository_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "repository_dirty": false,
+  "run_id": "revision-20261130",
+  "runner_sha256": "aaf664cd0258188b420f7f53ad52f9f847bad51a45adc385881dfa8897f157a5",
+  "samples_per_workload": 2000,
+  "topologies": [
+    "gateway_only",
+    "service_local",
+    "shared_verifier",
+    "hybrid"
+  ],
+  "track": "C2",
+  "transport": "loopback HTTP with separate processes",
+  "tree_clean": true,
+  "warmup": 200
+}

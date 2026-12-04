@@ -1,0 +1,25 @@
+{
+  "vector_id": "zt-intent-hash-v2-jcs",
+  "purpose": "Cross-client regression vector for the server-issued PoIA proof hash under RFC 8785 (JCS) with currency-fixed amounts. Supersedes v1, which used the earlier bespoke encoding.",
+  "intent_as_transmitted": {
+    "action": "deposit",
+    "scope": {
+      "amount": 50.0,
+      "account": "primary",
+      "currency": "USD"
+    },
+    "context": {
+      "rp_id": "poia-demo-bank",
+      "user_id": 3
+    },
+    "constraints": {
+      "expires_in_seconds": 60
+    }
+  },
+  "canonical_intent_utf8": "{\"action\":\"deposit\",\"constraints\":{\"expires_in_seconds\":60},\"context\":{\"rp_id\":\"poia-demo-bank\",\"user_id\":3},\"scope\":{\"account\":\"primary\",\"amount\":\"50.00\",\"currency\":\"USD\"}}",
+  "intent_body_hash_base64url": "-sHC6xIWk3bAUt0pzoLWDgXj5ZyDk_fi8O-_F19dOTY=",
+  "nonce": "test-nonce",
+  "expires_at": 1781957861,
+  "canonical_proof_payload_utf8": "{\"expires_at\":1781957861,\"intent_hash\":\"-sHC6xIWk3bAUt0pzoLWDgXj5ZyDk_fi8O-_F19dOTY=\",\"nonce\":\"test-nonce\"}",
+  "proof_hash_sha256_hex": "85cbdf228bcefe9862f25fb086cabff221d67d2dcaac0c03a23b3a1da375def0"
+}

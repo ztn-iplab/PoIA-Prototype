@@ -1,0 +1,37 @@
+{
+  "events_per_mode": 200,
+  "modes": [
+    {
+      "ambiguity_rate_mean_percent": 28.57142857142857,
+      "automated_reconstruction_latency": {
+        "iqr_ms": 0.004915500000000003,
+        "median_ms": 0.0350925,
+        "n": 200,
+        "p95_ms": 0.057028399999999944,
+        "p99_ms": 0.10436739999999992
+      },
+      "incidents": 200,
+      "incorrect_fields": 0,
+      "log_type": "baseline",
+      "missing_evidence_rate_mean_percent": 28.57142857142857,
+      "reconstruction_completeness_mean_percent": 42.857142857142854
+    },
+    {
+      "ambiguity_rate_mean_percent": 0.0,
+      "automated_reconstruction_latency": {
+        "iqr_ms": 0.032579000000000025,
+        "median_ms": 0.1559205,
+        "n": 200,
+        "p95_ms": 0.25791459999999994,
+        "p99_ms": 0.37585247999999727
+      },
+      "incidents": 200,
+      "incorrect_fields": 0,
+      "log_type": "poia",
+      "missing_evidence_rate_mean_percent": 0.0,
+      "reconstruction_completeness_mean_percent": 100.0
+    }
+  ],
+  "reconstruction_records": 400,
+  "run_id": "revision-20261130"
+}

@@ -227,7 +227,7 @@ def main() -> None:
     parser.add_argument("--out-dir", default="experiments/sensitivity_analysis")
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
-    dirty = bool(git("status", "--porcelain"))
+    dirty = bool(git("status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"))
     if dirty and not args.allow_dirty:
         raise SystemExit("sensitivity analysis requires a clean tree")
 

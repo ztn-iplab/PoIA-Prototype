@@ -31,6 +31,7 @@ acceptance.
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -39,8 +40,9 @@ from typing import Any, Dict, Optional, Tuple
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from .intent_codec import canonical_json  # pure codec; no database access
-from .referent_journal import reconstruct
+from .intent_codec import CanonicalizationError, canonical_json, loads_strict, normalize_money  # pure codec; no database access
+from .referent_journal import JournalConflict, append_local, reconstruct
+from .referents import ACCOUNT_FIELDS, BENEFICIARY_FIELDS, project
 
 SOURCE = os.getenv("POIA_ROOT_B_SOURCE", "journal")
 
@@ -73,16 +75,16 @@ def sign_reply(nonce: str, canonical: Dict[str, Any]) -> str:
 _MAX_BODY_BYTES = 64 * 1024
 
 
-def _normalize_amount(amount: Any) -> str:
-    """Byte-identical to Root A's formatting. Request-supplied values are shared
-    between roots by design -- independently reinventing decimal formatting
-    would produce only trivial agreement. What is independently sourced is the
-    referenced record below."""
+def _normalize_amount(amount: Any, currency: Any) -> Any:
+    """Request-supplied values are shared between the roots by design: both read the
+    same submitted value, so this is formatting, not independent sourcing. It uses the
+    codec's money rule so the roots and the signed intent cannot format an amount
+    differently. A value with no canonical form is passed through unchanged; the
+    intent codec then refuses it."""
     try:
-        return f"{float(amount):.2f}"
-    except (TypeError, ValueError):
-        return str(amount)
-
+        return normalize_money(amount, currency)
+    except CanonicalizationError:
+        return amount
 
 def _read_referent(referent_type: str, referent_id: int) -> Optional[Dict[str, Any]]:
     if SOURCE == "primary":
@@ -100,24 +102,31 @@ def _read_referent(referent_type: str, referent_id: int) -> Optional[Dict[str, A
     return reconstruct(referent_type, referent_id)
 
 
+def _versioned_referent(referent_type: str, referent_id: int) -> Optional[Dict[str, Any]]:
+    """The referent's projection and version from this root's own source, or None."""
+    record = _read_referent(referent_type, referent_id)
+    if record is None:
+        return None
+    try:
+        return {**project(referent_type, record), "version": record["version"]}
+    except KeyError:
+        return None  # an entry that lacks a projected field cannot source the value
+
+
 def derive(action: str, scope: Dict[str, Any], context: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     """Return (canonical, error). Exactly one is not None."""
     canonical: Dict[str, Any] = {"action": action, "rp_id": context.get("rp_id")}
 
     if action == "transfer":
-        canonical["amount"] = _normalize_amount(scope.get("amount"))
+        canonical["amount"] = _normalize_amount(scope.get("amount"), scope.get("currency"))
         canonical["currency"] = scope.get("currency")
         canonical["from_account"] = scope.get("from_account")
         beneficiary_id = scope.get("beneficiary_id")
         if beneficiary_id:
-            record = _read_referent("beneficiary", beneficiary_id)
-            if record is None:
+            versioned = _versioned_referent("beneficiary", beneficiary_id)
+            if versioned is None:
                 return None, "root_b_cannot_source_referent"
-            canonical["to"] = {
-                "name": record.get("name"),
-                "bank": record.get("bank"),
-                "account_number": record.get("account_number"),
-            }
+            canonical["to"] = versioned
         else:
             canonical["to"] = {"external_account": scope.get("external_account")}
 
@@ -127,29 +136,21 @@ def derive(action: str, scope: Dict[str, Any], context: Dict[str, Any]) -> Tuple
         canonical["account_number"] = scope.get("account_number")
 
     elif action in {"withdrawal", "deposit"}:
-        canonical["amount"] = _normalize_amount(scope.get("amount"))
+        canonical["amount"] = _normalize_amount(scope.get("amount"), scope.get("currency"))
         canonical["currency"] = scope.get("currency")
         canonical["account_id"] = scope.get("account_id")
 
-    elif action == "limit_change":
+    elif action in {"limit_change", "account_recovery"}:
         canonical["account_id"] = scope.get("account_id")
-        canonical["new_daily_limit"] = _normalize_amount(scope.get("new_daily_limit"))
+        if action == "limit_change":
+            canonical["new_daily_limit"] = _normalize_amount(scope.get("new_daily_limit"), scope.get("currency"))
+            canonical["currency"] = scope.get("currency")
         account_id = scope.get("account_id")
         if account_id:
-            record = _read_referent("account", account_id)
-            if record is None:
+            versioned = _versioned_referent("account", account_id)
+            if versioned is None:
                 return None, "root_b_cannot_source_referent"
-            canonical["owner_user_id"] = record.get("user_id")
-
-    elif action == "account_recovery":
-        canonical["account_id"] = scope.get("account_id")
-        account_id = scope.get("account_id")
-        if account_id:
-            record = _read_referent("account", account_id)
-            if record is None:
-                return None, "root_b_cannot_source_referent"
-            canonical["owner_user_id"] = record.get("user_id")
-            canonical["current_status"] = record.get("status")
+            canonical["account"] = versioned
 
     else:
         canonical["scope"] = scope
@@ -178,6 +179,9 @@ class RootBHandler(BaseHTTPRequestHandler):
             self._send(404, {"error": "not_found"})
 
     def do_POST(self) -> None:
+        if self.path == "/append":
+            self._append()
+            return
         if self.path != "/derive":
             self._send(404, {"error": "not_found"})
             return
@@ -190,7 +194,7 @@ class RootBHandler(BaseHTTPRequestHandler):
             self._send(400, {"error": "bad_length"})
             return
         try:
-            request = json.loads(self.rfile.read(length))
+            request = loads_strict(self.rfile.read(length))
             action = request["action"]
             nonce = request["nonce"]
             scope = request.get("scope") or {}
@@ -214,6 +218,38 @@ class RootBHandler(BaseHTTPRequestHandler):
             self._send(409, {"error": error})
             return
         self._send(200, {"canonical": canonical, "nonce": nonce, "signature": sign_reply(nonce, canonical)})
+
+
+    def _append(self) -> None:
+        """Append one projected entry to this root's own journal (journal source only).
+
+        The caller must present the shared append token. The content must be exactly
+        the referent's projected fields and the version must move forward."""
+        token = os.getenv("POIA_ROOT_APPEND_TOKEN", "")
+        supplied = (self.headers.get("Authorization") or "").removeprefix("Bearer ")
+        if SOURCE != "journal" or not token or not hmac.compare_digest(supplied, token):
+            self._send(403, {"error": "append_not_allowed"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if length <= 0 or length > _MAX_BODY_BYTES:
+                raise ValueError("bad length")
+            entry = loads_strict(self.rfile.read(length))
+            referent_type = entry["referent_type"]
+            fields = BENEFICIARY_FIELDS if referent_type == "beneficiary" else (
+                ACCOUNT_FIELDS if referent_type == "account" else None)
+            content = entry["content"]
+            if fields is None or not isinstance(content, dict) or set(content) != set(fields):
+                raise ValueError("not a projected entry")
+            append_local(referent_type, int(entry["referent_id"]), int(entry["version"]),
+                         content, monotonic=True)
+        except JournalConflict:
+            self._send(409, {"error": "version_not_forward"})
+            return
+        except (ValueError, KeyError, TypeError):
+            self._send(400, {"error": "bad_request"})
+            return
+        self._send(200, {"status": "appended"})
 
 
 def main() -> None:

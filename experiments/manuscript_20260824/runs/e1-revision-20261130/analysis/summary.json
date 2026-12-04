@@ -1,0 +1,206 @@
+{
+  "created_at_utc": "2026-11-30T12:42:51.995570+00:00",
+  "evidence_class": "verifier_state_machine_and_canonicalization",
+  "experiment": "E1_exact_intent_matching",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.10.20",
+  "random_seed": 20260824,
+  "rp_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "rp_dirty": false,
+  "rp_tree": "d59885d905c2bc4e9ebf741a783afa76e256d5b7",
+  "run_id": "e1-revision-20261130",
+  "scenario_file": "experiments/manuscript_20260824/scenarios/e1_exact_intent_matching.json",
+  "scenario_file_sha256": "374afed3765dae496c0e5415aad30b6cd8a8fbc4d443294a1f1fd03401b2967d",
+  "schema_version": "1.0.0",
+  "summary": {
+    "by_category": [
+      {
+        "cases": 200,
+        "category": "Action mismatch",
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.298997,
+        "p95_latency_ms": 0.35109155000000003
+      },
+      {
+        "cases": 400,
+        "category": "Canonical equivalent",
+        "correct": 400,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.5331170000000001,
+        "p95_latency_ms": 0.6913777999999999
+      },
+      {
+        "cases": 800,
+        "category": "Context mismatch",
+        "correct": 800,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.2964595,
+        "p95_latency_ms": 0.33763934999999995
+      },
+      {
+        "cases": 200,
+        "category": "Exact valid match",
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.4962345,
+        "p95_latency_ms": 0.7367199999999999
+      },
+      {
+        "cases": 200,
+        "category": "Expired intent",
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.463746,
+        "p95_latency_ms": 0.6010764499999997
+      },
+      {
+        "cases": 1000,
+        "category": "Malformed serialization",
+        "correct": 1000,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.22300399999999998,
+        "p95_latency_ms": 0.35805489999999995
+      },
+      {
+        "cases": 200,
+        "category": "Nonce reuse",
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.107137,
+        "p95_latency_ms": 0.13190395
+      },
+      {
+        "cases": 800,
+        "category": "Scope mismatch",
+        "correct": 800,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.3449005,
+        "p95_latency_ms": 0.46569705
+      }
+    ],
+    "by_mutation_class": [
+      {
+        "cases": 200,
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.298997,
+        "mutation_class": "M1_action",
+        "p95_latency_ms": 0.35109155000000003
+      },
+      {
+        "cases": 200,
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.356852,
+        "mutation_class": "M2_target",
+        "p95_latency_ms": 0.5034975500000001
+      },
+      {
+        "cases": 600,
+        "correct": 600,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.342438,
+        "mutation_class": "M3_scope",
+        "p95_latency_ms": 0.42386404999999994
+      },
+      {
+        "cases": 800,
+        "correct": 800,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.2964595,
+        "mutation_class": "M4_context",
+        "p95_latency_ms": 0.33763934999999995
+      },
+      {
+        "cases": 200,
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.107137,
+        "mutation_class": "M5_nonce",
+        "p95_latency_ms": 0.13190395
+      },
+      {
+        "cases": 200,
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.463746,
+        "mutation_class": "M6_expiration",
+        "p95_latency_ms": 0.6010764499999997
+      },
+      {
+        "cases": 1400,
+        "correct": 1400,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.28488349999999996,
+        "mutation_class": "M7_canonicalization",
+        "p95_latency_ms": 0.64729715
+      },
+      {
+        "cases": 200,
+        "correct": 200,
+        "errors": 0,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "median_latency_ms": 0.4962345,
+        "mutation_class": "none",
+        "p95_latency_ms": 0.7367199999999999
+      }
+    ],
+    "error_categories": "none",
+    "far": 0.0,
+    "frr": 0.0,
+    "invalid_acceptances": 0,
+    "invalid_cases": 3200,
+    "latency_ms": {
+      "mean": 0.3315507160526316,
+      "median": 0.326786,
+      "p95": 0.6222935499999999,
+      "p99": 0.71308595
+    },
+    "rejection_reasons": {
+      "action_mismatch": 400,
+      "canonicalization_error": 400,
+      "context_mismatch": 600,
+      "expired": 200,
+      "nonce_mismatch": 200,
+      "rp_mismatch": 200,
+      "scope_mismatch": 1200
+    },
+    "total_cases": 3800,
+    "valid_cases": 600,
+    "valid_rejections": 0
+  },
+  "trials_per_scenario": 200,
+  "warmup_trials_per_scenario": 10
+}

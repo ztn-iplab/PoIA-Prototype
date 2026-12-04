@@ -7,6 +7,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .db import init_db
+from .server_timing import ENABLED as SERVER_TIMING_ENABLED, ServerTimingMiddleware
 from .routes import admin, auth, banking, mfa, poia, webauthn
 from .settings import BASE_DIR, INSECURE_SESSION_SECRETS, POIA_TEST_MODE, SESSION_SECRET
 
@@ -56,6 +57,8 @@ app.add_middleware(
     allowed_hosts=["poia.local", "localhost", "127.0.0.1", "testserver"],
 )
 app.add_middleware(ProxyHeadersMiddleware)
+if SERVER_TIMING_ENABLED:
+    app.add_middleware(ServerTimingMiddleware)
 app.add_middleware(
     SessionMiddleware,
     secret_key=SESSION_SECRET,

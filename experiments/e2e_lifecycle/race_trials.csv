@@ -1,0 +1,201 @@
+trial,outcome,transfer_status,transfer_reason,edit_status,paid,committed,edited,final
+0,"transfer first: paid the committed account, then the edit applied",200,,200,913768563950,913768563950,837609503362,837609503362
+1,"transfer first: paid the committed account, then the edit applied",200,,200,900631117424,900631117424,858433348060,858433348060
+2,edit first: transfer refused,409,referent_version_mismatch,200,,956996721307,853357964962,853357964962
+3,edit first: transfer refused,409,referent_version_mismatch,200,,932822536177,887205617449,887205617449
+4,"transfer first: paid the committed account, then the edit applied",200,,200,991918498725,991918498725,829288488978,829288488978
+5,edit first: transfer refused,409,referent_version_mismatch,200,,937200724587,831895383028,831895383028
+6,edit first: transfer refused,409,referent_version_mismatch,200,,991831834174,872444539238,872444539238
+7,"transfer first: paid the committed account, then the edit applied",200,,200,953511959950,953511959950,872767964300,872767964300
+8,edit first: transfer refused,409,referent_version_mismatch,200,,940408377998,842997214179,842997214179
+9,edit first: transfer refused,409,referent_version_mismatch,200,,929120041345,871830358368,871830358368
+10,"transfer first: paid the committed account, then the edit applied",200,,200,972588539050,972588539050,897692940533,897692940533
+11,edit first: transfer refused,409,referent_version_mismatch,200,,998442799116,825547262312,825547262312
+12,"transfer first: paid the committed account, then the edit applied",200,,200,958974977778,958974977778,843296503371,843296503371
+13,edit first: transfer refused,409,referent_version_mismatch,200,,914640029767,858455993826,858455993826
+14,edit first: transfer refused,409,referent_version_mismatch,200,,962826748788,870075820523,870075820523
+15,"transfer first: paid the committed account, then the edit applied",200,,200,966276487691,966276487691,850505333619,850505333619
+16,edit first: transfer refused,409,referent_version_mismatch,200,,933774135961,838365701565,838365701565
+17,edit first: transfer refused,409,referent_version_mismatch,200,,968330042365,824013238533,824013238533
+18,"transfer first: paid the committed account, then the edit applied",200,,200,968109308785,968109308785,892610136660,892610136660
+19,"transfer first: paid the committed account, then the edit applied",200,,200,903393191905,903393191905,863330131239,863330131239
+20,"transfer first: paid the committed account, then the edit applied",200,,200,917138451276,917138451276,869313111504,869313111504
+21,edit first: transfer refused,409,referent_version_mismatch,200,,920569128562,816961128073,816961128073
+22,edit first: transfer refused,409,referent_version_mismatch,200,,970451949823,804026652786,804026652786
+23,"transfer first: paid the committed account, then the edit applied",200,,200,970919376660,970919376660,885621525631,885621525631
+24,edit first: transfer refused,409,referent_version_mismatch,200,,942198484018,891339307084,891339307084
+25,edit first: transfer refused,409,referent_version_mismatch,200,,905702260975,802179065565,802179065565
+26,edit first: transfer refused,409,referent_version_mismatch,200,,995153717884,858589792597,858589792597
+27,edit first: transfer refused,409,referent_version_mismatch,200,,988083435766,884083843258,884083843258
+28,edit first: transfer refused,409,referent_version_mismatch,200,,982447579546,809763592741,809763592741
+29,"transfer first: paid the committed account, then the edit applied",200,,200,946017265944,946017265944,889994807080,889994807080
+30,"transfer first: paid the committed account, then the edit applied",200,,200,970926486896,970926486896,830068547310,830068547310
+31,"transfer first: paid the committed account, then the edit applied",200,,200,935131498308,935131498308,887180257345,887180257345
+32,"transfer first: paid the committed account, then the edit applied",200,,200,979006920232,979006920232,808895110419,808895110419
+33,edit first: transfer refused,409,referent_version_mismatch,200,,961373897760,872598645406,872598645406
+34,edit first: transfer refused,409,referent_version_mismatch,200,,928805689088,800401829233,800401829233
+35,edit first: transfer refused,409,referent_version_mismatch,200,,994218600315,862900452533,862900452533
+36,edit first: transfer refused,409,referent_version_mismatch,200,,940209511181,809705957161,809705957161
+37,"transfer first: paid the committed account, then the edit applied",200,,200,978031437379,978031437379,801917910002,801917910002
+38,edit first: transfer refused,409,referent_version_mismatch,200,,951694420347,871057863922,871057863922
+39,edit first: transfer refused,409,referent_version_mismatch,200,,948827106414,806286802076,806286802076
+40,"transfer first: paid the committed account, then the edit applied",200,,200,901155533567,901155533567,892796193815,892796193815
+41,edit first: transfer refused,409,referent_version_mismatch,200,,953968322245,826576844609,826576844609
+42,"transfer first: paid the committed account, then the edit applied",200,,200,978043194261,978043194261,850268053414,850268053414
+43,"transfer first: paid the committed account, then the edit applied",200,,200,990329182137,990329182137,895953381886,895953381886
+44,edit first: transfer refused,409,referent_version_mismatch,200,,947043407816,880743634663,880743634663
+45,edit first: transfer refused,409,referent_version_mismatch,200,,957729609316,823614084830,823614084830
+46,edit first: transfer refused,409,referent_version_mismatch,200,,942783898929,807074245739,807074245739
+47,edit first: transfer refused,409,referent_version_mismatch,200,,994518102877,845343079977,845343079977
+48,"transfer first: paid the committed account, then the edit applied",200,,200,940897661098,940897661098,813050742446,813050742446
+49,edit first: transfer refused,409,referent_version_mismatch,200,,983855627225,845570963379,845570963379
+50,"transfer first: paid the committed account, then the edit applied",200,,200,984007415477,984007415477,875383977791,875383977791
+51,"transfer first: paid the committed account, then the edit applied",200,,200,934187884732,934187884732,844944792988,844944792988
+52,edit first: transfer refused,409,referent_version_mismatch,200,,925768954752,812574198823,812574198823
+53,edit first: transfer refused,409,referent_version_mismatch,200,,956910182442,880084042654,880084042654
+54,"transfer first: paid the committed account, then the edit applied",200,,200,907002981866,907002981866,867899093418,867899093418
+55,edit first: transfer refused,409,referent_version_mismatch,200,,961316913683,811556798418,811556798418
+56,"transfer first: paid the committed account, then the edit applied",200,,200,920425357681,920425357681,829261720584,829261720584
+57,"transfer first: paid the committed account, then the edit applied",200,,200,903006366957,903006366957,834042902482,834042902482
+58,edit first: transfer refused,409,referent_version_mismatch,200,,970712186898,892274394074,892274394074
+59,edit first: transfer refused,409,referent_version_mismatch,200,,970379281952,848353846931,848353846931
+60,"transfer first: paid the committed account, then the edit applied",200,,200,949866671226,949866671226,840229229380,840229229380
+61,edit first: transfer refused,409,referent_version_mismatch,200,,904732532889,836195269872,836195269872
+62,"transfer first: paid the committed account, then the edit applied",200,,200,981266078134,981266078134,810352661405,810352661405
+63,"transfer first: paid the committed account, then the edit applied",200,,200,956271397360,956271397360,863443231090,863443231090
+64,"transfer first: paid the committed account, then the edit applied",200,,200,976611684042,976611684042,884976791956,884976791956
+65,"transfer first: paid the committed account, then the edit applied",200,,200,959283713275,959283713275,838466557683,838466557683
+66,edit first: transfer refused,409,referent_version_mismatch,200,,988107141729,855373311539,855373311539
+67,"transfer first: paid the committed account, then the edit applied",200,,200,943678360906,943678360906,851689775037,851689775037
+68,"transfer first: paid the committed account, then the edit applied",200,,200,915604933113,915604933113,816238495571,816238495571
+69,"transfer first: paid the committed account, then the edit applied",200,,200,973776260786,973776260786,859014987027,859014987027
+70,"transfer first: paid the committed account, then the edit applied",200,,200,963400210231,963400210231,807062480653,807062480653
+71,edit first: transfer refused,409,referent_version_mismatch,200,,973819803071,872229699540,872229699540
+72,"transfer first: paid the committed account, then the edit applied",200,,200,944291258052,944291258052,853490371768,853490371768
+73,edit first: transfer refused,409,referent_version_mismatch,200,,970205006362,868973096045,868973096045
+74,"transfer first: paid the committed account, then the edit applied",200,,200,930785186306,930785186306,803093139364,803093139364
+75,edit first: transfer refused,409,referent_version_mismatch,200,,982803008126,836715250702,836715250702
+76,edit first: transfer refused,409,referent_version_mismatch,200,,916396237075,870298860049,870298860049
+77,"transfer first: paid the committed account, then the edit applied",200,,200,944323239496,944323239496,889494709782,889494709782
+78,"transfer first: paid the committed account, then the edit applied",200,,200,909279755919,909279755919,868817009246,868817009246
+79,"transfer first: paid the committed account, then the edit applied",200,,200,976118345884,976118345884,835767113119,835767113119
+80,edit first: transfer refused,409,referent_version_mismatch,200,,914912140617,805197334313,805197334313
+81,"transfer first: paid the committed account, then the edit applied",200,,200,917155148661,917155148661,834085763608,834085763608
+82,edit first: transfer refused,409,referent_version_mismatch,200,,954421651828,830683490689,830683490689
+83,edit first: transfer refused,409,referent_version_mismatch,200,,935589679934,859763419312,859763419312
+84,"transfer first: paid the committed account, then the edit applied",200,,200,956628913704,956628913704,841991669955,841991669955
+85,edit first: transfer refused,409,referent_version_mismatch,200,,919061468433,836526750089,836526750089
+86,"transfer first: paid the committed account, then the edit applied",200,,200,926525841370,926525841370,803113524612,803113524612
+87,edit first: transfer refused,409,referent_version_mismatch,200,,914548023676,813065488727,813065488727
+88,edit first: transfer refused,409,referent_version_mismatch,200,,955899621094,808578538149,808578538149
+89,"transfer first: paid the committed account, then the edit applied",200,,200,984085436638,984085436638,894434249428,894434249428
+90,edit first: transfer refused,409,referent_version_mismatch,200,,965425850073,837518338617,837518338617
+91,"transfer first: paid the committed account, then the edit applied",200,,200,983892716889,983892716889,863204408079,863204408079
+92,edit first: transfer refused,409,referent_version_mismatch,200,,909998893867,850624162274,850624162274
+93,"transfer first: paid the committed account, then the edit applied",200,,200,997917479925,997917479925,862765685705,862765685705
+94,edit first: transfer refused,409,referent_version_mismatch,200,,971396052275,824378523632,824378523632
+95,edit first: transfer refused,409,referent_version_mismatch,200,,909937595169,835493625353,835493625353
+96,edit first: transfer refused,409,referent_version_mismatch,200,,941178884897,870295701435,870295701435
+97,edit first: transfer refused,409,referent_version_mismatch,200,,941988268150,832956915689,832956915689
+98,"transfer first: paid the committed account, then the edit applied",200,,200,994513724015,994513724015,855893723295,855893723295
+99,edit first: transfer refused,409,referent_version_mismatch,200,,990172277965,896332346523,896332346523
+100,"transfer first: paid the committed account, then the edit applied",200,,200,949841283941,949841283941,899465696299,899465696299
+101,edit first: transfer refused,409,referent_version_mismatch,200,,915155000372,840248061689,840248061689
+102,"transfer first: paid the committed account, then the edit applied",200,,200,927602022013,927602022013,875769081306,875769081306
+103,"transfer first: paid the committed account, then the edit applied",200,,200,990389542522,990389542522,855866706081,855866706081
+104,edit first: transfer refused,409,referent_version_mismatch,200,,973600593452,815047471776,815047471776
+105,"transfer first: paid the committed account, then the edit applied",200,,200,929955441213,929955441213,838445276545,838445276545
+106,edit first: transfer refused,409,referent_version_mismatch,200,,929137870468,823730146951,823730146951
+107,edit first: transfer refused,409,referent_version_mismatch,200,,925783967256,849461422816,849461422816
+108,"transfer first: paid the committed account, then the edit applied",200,,200,927129798604,927129798604,852776400571,852776400571
+109,"transfer first: paid the committed account, then the edit applied",200,,200,980491804942,980491804942,810416511001,810416511001
+110,edit first: transfer refused,409,referent_version_mismatch,200,,909841131931,854325775095,854325775095
+111,"transfer first: paid the committed account, then the edit applied",200,,200,931481449497,931481449497,895158821811,895158821811
+112,"transfer first: paid the committed account, then the edit applied",200,,200,941847776804,941847776804,868123138979,868123138979
+113,edit first: transfer refused,409,referent_version_mismatch,200,,967859975931,840562974565,840562974565
+114,edit first: transfer refused,409,referent_version_mismatch,200,,908146498367,851428467472,851428467472
+115,edit first: transfer refused,409,referent_version_mismatch,200,,965314049953,875510884839,875510884839
+116,"transfer first: paid the committed account, then the edit applied",200,,200,992294415032,992294415032,863400594505,863400594505
+117,"transfer first: paid the committed account, then the edit applied",200,,200,956237715708,956237715708,857454068779,857454068779
+118,"transfer first: paid the committed account, then the edit applied",200,,200,915875880718,915875880718,859414568810,859414568810
+119,"transfer first: paid the committed account, then the edit applied",200,,200,945158515025,945158515025,863670724889,863670724889
+120,"transfer first: paid the committed account, then the edit applied",200,,200,906383248425,906383248425,835752563355,835752563355
+121,edit first: transfer refused,409,referent_version_mismatch,200,,931427898665,824152790950,824152790950
+122,"transfer first: paid the committed account, then the edit applied",200,,200,936181493743,936181493743,831961962615,831961962615
+123,"transfer first: paid the committed account, then the edit applied",200,,200,957933122804,957933122804,868375490695,868375490695
+124,"transfer first: paid the committed account, then the edit applied",200,,200,929153689154,929153689154,897874897255,897874897255
+125,edit first: transfer refused,409,referent_version_mismatch,200,,903690365940,893541059545,893541059545
+126,edit first: transfer refused,409,referent_version_mismatch,200,,956963328914,856751589190,856751589190
+127,"transfer first: paid the committed account, then the edit applied",200,,200,956257561550,956257561550,832309674107,832309674107
+128,"transfer first: paid the committed account, then the edit applied",200,,200,902812198058,902812198058,850975458370,850975458370
+129,"transfer first: paid the committed account, then the edit applied",200,,200,976221105078,976221105078,854398750613,854398750613
+130,edit first: transfer refused,409,referent_version_mismatch,200,,966075452324,822775975921,822775975921
+131,"transfer first: paid the committed account, then the edit applied",200,,200,996696394534,996696394534,810124665103,810124665103
+132,"transfer first: paid the committed account, then the edit applied",200,,200,997624032174,997624032174,833615869421,833615869421
+133,edit first: transfer refused,409,referent_version_mismatch,200,,969418711830,855504496023,855504496023
+134,edit first: transfer refused,409,referent_version_mismatch,200,,990517566522,805159546986,805159546986
+135,edit first: transfer refused,409,referent_version_mismatch,200,,930059900627,827073180777,827073180777
+136,edit first: transfer refused,409,referent_version_mismatch,200,,985240977702,880379712210,880379712210
+137,"transfer first: paid the committed account, then the edit applied",200,,200,954425203092,954425203092,815888544563,815888544563
+138,edit first: transfer refused,409,referent_version_mismatch,200,,995858962397,804370581380,804370581380
+139,"transfer first: paid the committed account, then the edit applied",200,,200,945048220704,945048220704,898070656866,898070656866
+140,"transfer first: paid the committed account, then the edit applied",200,,200,979348084195,979348084195,851540336779,851540336779
+141,"transfer first: paid the committed account, then the edit applied",200,,200,964078904796,964078904796,875766519927,875766519927
+142,edit first: transfer refused,409,referent_version_mismatch,200,,972189524198,889688629672,889688629672
+143,edit first: transfer refused,409,referent_version_mismatch,200,,932226299878,889228242343,889228242343
+144,edit first: transfer refused,409,referent_version_mismatch,200,,945583038497,829064770892,829064770892
+145,edit first: transfer refused,409,referent_version_mismatch,200,,965390278082,869989450931,869989450931
+146,"transfer first: paid the committed account, then the edit applied",200,,200,962394399799,962394399799,834370422345,834370422345
+147,edit first: transfer refused,409,referent_version_mismatch,200,,999947244613,833881552906,833881552906
+148,edit first: transfer refused,409,referent_version_mismatch,200,,967279195480,871885277020,871885277020
+149,edit first: transfer refused,409,referent_version_mismatch,200,,956535075065,870169051464,870169051464
+150,"transfer first: paid the committed account, then the edit applied",200,,200,917059965608,917059965608,893059510092,893059510092
+151,"transfer first: paid the committed account, then the edit applied",200,,200,983676520200,983676520200,840976273831,840976273831
+152,edit first: transfer refused,409,referent_version_mismatch,200,,916137056298,802360700433,802360700433
+153,edit first: transfer refused,409,referent_version_mismatch,200,,999805789237,807097991380,807097991380
+154,"transfer first: paid the committed account, then the edit applied",200,,200,922644684945,922644684945,887093745721,887093745721
+155,edit first: transfer refused,409,referent_version_mismatch,200,,954479044201,813044966185,813044966185
+156,edit first: transfer refused,409,referent_version_mismatch,200,,993466124060,892235706028,892235706028
+157,edit first: transfer refused,409,referent_version_mismatch,200,,951039775874,834237579532,834237579532
+158,"transfer first: paid the committed account, then the edit applied",200,,200,963236286874,963236286874,873111655885,873111655885
+159,edit first: transfer refused,409,referent_version_mismatch,200,,971200665739,862793157148,862793157148
+160,edit first: transfer refused,409,referent_version_mismatch,200,,967448066650,889951551704,889951551704
+161,edit first: transfer refused,409,referent_version_mismatch,200,,934382407243,887163622217,887163622217
+162,"transfer first: paid the committed account, then the edit applied",200,,200,925919488794,925919488794,816183273861,816183273861
+163,"transfer first: paid the committed account, then the edit applied",200,,200,934786092687,934786092687,888299272697,888299272697
+164,"transfer first: paid the committed account, then the edit applied",200,,200,962443922299,962443922299,899365963143,899365963143
+165,edit first: transfer refused,409,referent_version_mismatch,200,,978520878173,858427132733,858427132733
+166,edit first: transfer refused,409,referent_version_mismatch,200,,954926628578,817151196981,817151196981
+167,edit first: transfer refused,409,referent_version_mismatch,200,,908355668370,822318339356,822318339356
+168,"transfer first: paid the committed account, then the edit applied",200,,200,991772921603,991772921603,875684206108,875684206108
+169,edit first: transfer refused,409,referent_version_mismatch,200,,926911919794,880702352642,880702352642
+170,edit first: transfer refused,409,referent_version_mismatch,200,,976839013556,800238293390,800238293390
+171,"transfer first: paid the committed account, then the edit applied",200,,200,990344912978,990344912978,885427148091,885427148091
+172,edit first: transfer refused,409,referent_version_mismatch,200,,982022019034,860495403623,860495403623
+173,edit first: transfer refused,409,referent_version_mismatch,200,,968804108866,875348638013,875348638013
+174,edit first: transfer refused,409,referent_version_mismatch,200,,966980844135,892884849422,892884849422
+175,edit first: transfer refused,409,referent_version_mismatch,200,,981802674178,835805304897,835805304897
+176,edit first: transfer refused,409,referent_version_mismatch,200,,983244491436,845236744777,845236744777
+177,edit first: transfer refused,409,referent_version_mismatch,200,,994545735067,861312144354,861312144354
+178,"transfer first: paid the committed account, then the edit applied",200,,200,981258001151,981258001151,874960766709,874960766709
+179,"transfer first: paid the committed account, then the edit applied",200,,200,951716196642,951716196642,895850856045,895850856045
+180,"transfer first: paid the committed account, then the edit applied",200,,200,969064103376,969064103376,814763402841,814763402841
+181,edit first: transfer refused,409,referent_version_mismatch,200,,979708689484,842264285057,842264285057
+182,"transfer first: paid the committed account, then the edit applied",200,,200,988201987866,988201987866,863635882990,863635882990
+183,"transfer first: paid the committed account, then the edit applied",200,,200,929597391463,929597391463,822163923763,822163923763
+184,edit first: transfer refused,409,referent_version_mismatch,200,,913675165071,870716396305,870716396305
+185,"transfer first: paid the committed account, then the edit applied",200,,200,920469587876,920469587876,879223957398,879223957398
+186,"transfer first: paid the committed account, then the edit applied",200,,200,917559042140,917559042140,844765909874,844765909874
+187,"transfer first: paid the committed account, then the edit applied",200,,200,998930681095,998930681095,827090819701,827090819701
+188,edit first: transfer refused,409,referent_version_mismatch,200,,904177415320,816603522504,816603522504
+189,"transfer first: paid the committed account, then the edit applied",200,,200,957175113028,957175113028,889072885513,889072885513
+190,edit first: transfer refused,409,referent_version_mismatch,200,,910286939292,829235989119,829235989119
+191,"transfer first: paid the committed account, then the edit applied",200,,200,956215113668,956215113668,845371549953,845371549953
+192,"transfer first: paid the committed account, then the edit applied",200,,200,943168423417,943168423417,875645469766,875645469766
+193,edit first: transfer refused,409,referent_version_mismatch,200,,926230994753,880141587004,880141587004
+194,"transfer first: paid the committed account, then the edit applied",200,,200,976673109204,976673109204,837817408170,837817408170
+195,edit first: transfer refused,409,referent_version_mismatch,200,,974243192255,841092850426,841092850426
+196,edit first: transfer refused,409,referent_version_mismatch,200,,972843476413,830470113188,830470113188
+197,"transfer first: paid the committed account, then the edit applied",200,,200,920969077204,920969077204,889939768057,889939768057
+198,edit first: transfer refused,409,referent_version_mismatch,200,,909482514082,823784724668,823784724668
+199,edit first: transfer refused,409,referent_version_mismatch,200,,922041772652,899453740235,899453740235

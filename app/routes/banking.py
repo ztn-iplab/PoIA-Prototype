@@ -22,6 +22,7 @@ from ..core import (
     verify_referent_commitments,
 )
 from ..db import db_connect, begin_immediate
+from ..server_timing import timed
 from ..execution_grants import consume_grant
 from .. import referent_journal
 from ..mfa_utils import build_statement_filters, parse_date_to_epoch
@@ -331,7 +332,7 @@ def account_limit_submit(
             {"account": account, "error": "Enter a limit greater than 0."},
         )
 
-    scope = {"account_id": account_id, "new_daily_limit": new_daily_limit}
+    scope = {"account_id": account_id, "new_daily_limit": new_daily_limit, "currency": "USD"}
 
     if poia_required("limit_change"):
         intent_id, error = _start_poia_or_none(action="limit_change", scope=scope, user_id=user["id"])
@@ -388,7 +389,7 @@ def account_recovery_submit(request: Request, account_id: int) -> HTMLResponse:
     if account["status"] == "active":
         return RedirectResponse(url=f"/accounts/{account_id}", status_code=302)
 
-    scope = {"account_id": account_id}
+    scope = {"account_id": account_id, "currency": "USD"}
 
     if poia_required("account_recovery"):
         intent_id, error = _start_poia_or_none(action="account_recovery", scope=scope, user_id=user["id"])
@@ -704,6 +705,7 @@ def render_transfer_form(request: Request, user, error: str) -> HTMLResponse:
     )
 
 
+@timed("execute")
 def execute_transfer(request: Request, user, intent_body: Dict[str, Any], *, verify_referents: bool = True) -> HTMLResponse:
     scope = intent_body["scope"]
     from_account = scope["from_account"]
@@ -763,6 +765,12 @@ def execute_transfer(request: Request, user, intent_body: Dict[str, Any], *, ver
                 return render(request, "result.html", {"status": "Rejected", "message": "Unknown beneficiary."})
             counterparty = beneficiary["name"]
             reference = f"{beneficiary['bank']} {beneficiary['account_number']}"
+            # Not a projected field: the version is unchanged, so a pending approval
+            # for another transfer to this beneficiary stays valid.
+            conn.execute(
+                "UPDATE beneficiaries SET last_used_at = ? WHERE id = ?",
+                (int(time.time()), beneficiary_id),
+            )
         else:
             counterparty = "External"
             reference = external_account or "External account"

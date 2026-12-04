@@ -1,0 +1,6 @@
+{
+  "name": "poia-jcs-oracle",
+  "private": true,
+  "description": "Independent JCS and NFC oracle for scripts/run_canonicalization_fuzz.py",
+  "dependencies": { "canonicalize": "2.0.0" }
+}

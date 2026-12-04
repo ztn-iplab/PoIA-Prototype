@@ -3,7 +3,7 @@ from threading import RLock
 import secrets
 from typing import Any, Dict, Optional, Tuple
 
-from .intent_codec import canonical_json
+from .intent_codec import CanonicalizationError, canonical_json
 
 
 class PersistentRecord:
@@ -103,7 +103,25 @@ class InMemoryPoIA:
 def intent_mismatch_reason(
     approved: Dict[str, Any], requested: Dict[str, Any]
 ) -> Optional[str]:
-    """Return the most specific semantic mismatch without normalizing values."""
+    """Return the most specific semantic mismatch, or None when the two are equal.
+
+    A requested body with no canonical form (an unknown currency, an amount finer
+    than its currency allows, keys colliding after NFC) is a mismatch: the gate
+    fails closed rather than raising."""
+    try:
+        canonical_json(approved)
+    except CanonicalizationError:
+        return "noncanonical_approved_intent"
+    try:
+        canonical_json(requested)
+    except CanonicalizationError:
+        return "noncanonical_request"
+    return _intent_mismatch_reason(approved, requested)
+
+
+def _intent_mismatch_reason(
+    approved: Dict[str, Any], requested: Dict[str, Any]
+) -> Optional[str]:
     if canonical_json({"value": approved.get("action")}) != canonical_json(
         {"value": requested.get("action")}
     ):

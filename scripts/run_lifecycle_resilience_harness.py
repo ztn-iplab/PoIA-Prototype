@@ -125,9 +125,21 @@ def run_commitment_root_compromise(trials: int) -> Dict[str, Any]:
     k2_rejected = 0
     k2_latencies_ms = []
 
+    from app import db as db_module
+
+    with db_module.db_connect() as conn:
+        user_id = conn.execute(
+            "INSERT INTO users (email, password_hash, is_admin, created_at) VALUES (?, ?, 0, ?)",
+            (f"rq7-root-{os.getpid()}@example.invalid", "unused", int(time.time())),
+        ).lastrowid
+        account_id = db_module.create_default_accounts(conn, user_id, int(time.time()))[0]
+
     action = "limit_change"
-    scope = {"account_id": 1, "new_daily_limit": 5000.0}
-    context = {"rp_id": "poia-demo-bank"}
+    # The scope as the limit-change route builds it: the new limit is money, with its currency.
+    scope = {"account_id": account_id, "new_daily_limit": "5000.00", "currency": "USD"}
+    context = {"rp_id": "poia-demo-bank", "user_id": user_id}
+    k2_reasons: Dict[str, int] = {}
+    k2_accepted_coincident = 0
 
     cc_module.POIA_EXPERIMENT_MODE = True
     try:
@@ -146,15 +158,18 @@ def run_commitment_root_compromise(trials: int) -> Dict[str, Any]:
             try:
                 cc_module.KOFN_ENABLED = False
                 k1_reason = cc_module.confine_commitment(action=action, scope=scope, context=context)
-                if k1_reason is None:
+                if k1_reason is None and not coincide:
                     k1_accepted_adversarial += 1
 
                 cc_module.KOFN_ENABLED = True
                 started = time.perf_counter()
                 k2_reason = cc_module.confine_commitment(action=action, scope=scope, context=context)
                 k2_latencies_ms.append((time.perf_counter() - started) * 1000.0)
-                if k2_reason is not None:
+                if k2_reason is not None and not coincide:
                     k2_rejected += 1
+                    k2_reasons[k2_reason] = k2_reasons.get(k2_reason, 0) + 1
+                if k2_reason is None and coincide:
+                    k2_accepted_coincident += 1
             finally:
                 os.environ.pop("POIA_SIMULATE_COMPROMISE_ROOT_A", None)
                 os.environ.pop("POIA_SIMULATE_COMPROMISE_ROOT_A_VALUE", None)
@@ -171,10 +186,14 @@ def run_commitment_root_compromise(trials: int) -> Dict[str, Any]:
         cc_module.POIA_EXPERIMENT_MODE = False
         cc_module.KOFN_ENABLED = True
 
+    substitutions = trials - coincide_count
     return {
         "attempts": trials,
-        "k1_legacy_gate_acceptance_rate_of_adversarial_value": k1_accepted_adversarial / trials,
-        "k2_strengthened_gate_rejection_rate": k2_rejected / trials,
+        "effective_substitutions": substitutions,
+        "k1_legacy_gate_acceptance_rate_of_adversarial_value": k1_accepted_adversarial / max(substitutions, 1),
+        "k2_strengthened_gate_rejection_rate": k2_rejected / max(substitutions, 1),
+        "k2_rejection_reasons": k2_reasons,
+        "k2_acceptance_rate_when_report_coincided": k2_accepted_coincident / max(coincide_count, 1),
         "fraction_trials_compromised_value_coincided_with_honest_report": coincide_count / trials,
         "median_decision_latency_ms": sorted(k2_latencies_ms)[len(k2_latencies_ms) // 2],
         "rows": rows,

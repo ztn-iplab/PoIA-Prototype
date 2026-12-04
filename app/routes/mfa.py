@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from itsdangerous import BadSignature, SignatureExpired
 
 from ..core import get_current_user, log_audit, log_mfa_event, render, require_login
-from ..db import db_connect
+from ..db import create_default_accounts, db_connect
 from ..mfa_utils import (
     decode_enroll_token,
     device_enrolled,
@@ -745,14 +745,7 @@ def api_mfa_device_status(request: Request) -> Response:
                 ).fetchone()[0]
                 if account_count == 0:
                     created_at = int(time.time())
-                    conn.execute(
-                        "INSERT INTO accounts (user_id, account_type, balance, created_at) VALUES (?, ?, ?, ?)",
-                        (user_id, "checking", 2500.0, created_at),
-                    )
-                    conn.execute(
-                        "INSERT INTO accounts (user_id, account_type, balance, created_at) VALUES (?, ?, ?, ?)",
-                        (user_id, "savings", 5000.0, created_at),
-                    )
+                    create_default_accounts(conn, user_id, created_at)
                 user = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
             else:
                 conn.execute("UPDATE users SET mfa_enrolled = 1 WHERE id = ?", (user_id,))

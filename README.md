@@ -29,8 +29,8 @@ the signed intent. Two further conditions close the lifecycle:
 | --- | --- |
 | Intent Integrity | A fresh single-use proof over the canonical intent, and execution semantics equal to the signed ones |
 | Referent-State Integrity | Referenced content still carries its committed version and digest, re-checked inside the transaction that performs the effect |
-| *k*-of-*n* Independent Commitment Confinement | At least *k* of *n* independent construction paths agree on a value before it is signed |
-| Full-Lifecycle Non-Reconstitution | The composition of the above across capture, commitment, display, signing, and execution |
+| *k*-of-*n* Independent Commitment Confinement | At least *k* of *n* commitment roots, each reading a separate store, agree on a value before it is signed |
+| Lifecycle integrity | What executes is what the roots agreed on and the user signed (Tamarin theory: Full-Lifecycle Non-Reconstitution) |
 
 ## Layout
 
@@ -72,7 +72,7 @@ cp .env.example .env
 # POIA_ADMIN_PASSWORD. No default administrator credential is shipped.
 ```
 
-## Reproducibity
+## Reproducibility
 
 `docs/experiments/REPRODUCTION.md` is the single entry point. It maps each
 reported result to its retained inputs, its runner, and its recorded output, and
@@ -94,6 +94,18 @@ python3 scripts/check_journal_evidence.py
 
 None of these is a fresh proof search or a re-measurement; they establish file
 identity only.
+
+Rerun every experiment the paper reports, in one environment and at one commit,
+with a single command. It runs on Linux as root, because the root-isolation
+experiment creates separate operating-system users; prepare them once first:
+
+```bash
+sudo ./scripts/setup_isolation_harness.sh
+sudo .venv/bin/python scripts/rerun_revision_experiments.py
+```
+
+Each step writes its log to `experiments/revision_20261130/logs/` and its exit
+status, duration, and command to `experiments/revision_20261130/manifest.json`.
 
 Re-run the symbolic verification (Tamarin 1.12.0, Maude 3.5.1). The three
 restricted theories need no oracle, and the runner asserts all twelve
@@ -132,10 +144,9 @@ security and correctness decisions should not.
 
 ## What is not in this repository
 
-- **Participant records.** The paper makes no confirmatory human-behavioural
-  claim, and the consent obtained does not cover open publication of
-  participant-level responses, so neither the responses nor the study
-  instruments are released.
+- **Human-subject data.** No participants were recruited. One of the authors
+  performed every live approval and operated the session-interception harness,
+  and the paper makes no human-behavioural claim.
 - **Trust material.** No certificate, private key, or `.env` is committed. The
   lab CA is generated locally on first run.
 - **A network-capture exercise.** Every adversarial result reported is a

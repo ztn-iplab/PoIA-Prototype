@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse
 
 from app import core, db
 from app.routes import banking
-from app.presentation import render_intent_fields
+from app.presentation import _label, render_intent_fields
 
 
 @pytest.fixture
@@ -84,7 +84,7 @@ def test_all_scope_and_context_fields_are_rendered():
     context = {"user_id": "owner", "workflow_id": "workflow-1", "rp_id": "poia-demo-bank"}
     fields = dict(render_intent_fields("statement_export", scope, context))
     for key, value in {**scope, **context}.items():
-        assert fields[key.replace("_", " ").capitalize()] == value
+        assert fields[_label(key)] == value
 
 
 def test_writer_cannot_change_referent_during_execution(transfer):

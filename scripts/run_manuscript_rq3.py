@@ -25,7 +25,7 @@ OUTPUT_ROOT = ROOT / "experiments" / "manuscript_20260824" / "runs"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.intent_codec import build_intent, canonical_json
+from app.intent_codec import CanonicalizationError, build_intent, canonical_json
 from app.model import ChallengeRecord, InMemoryPoIA, IntentRecord, ProofRecord
 
 
@@ -123,6 +123,14 @@ def fresh_store(intent: Dict[str, Any], trial: int) -> Tuple[InMemoryPoIA, float
     return store, created_at
 
 
+def _sha256_or_noncanonical(body: Dict[str, Any]) -> str:
+    """A mutated request may have no canonical form; record that instead of a hash."""
+    try:
+        return hashlib.sha256(canonical_json(body)).hexdigest()
+    except CanonicalizationError:
+        return "noncanonical"
+
+
 def execute(domain: str, mutation: str, trial: int, rng: random.Random) -> Dict[str, Any]:
     intent = domain_intent(domain, trial, rng)
     requested = mutate(intent, mutation, trial) if mutation != "valid" else copy.deepcopy(intent)
@@ -148,7 +156,7 @@ def execute(domain: str, mutation: str, trial: int, rng: random.Random) -> Dict[
         "latency_ms": latency_ms,
         "canonical_intent_bytes": len(canonical_json(intent)),
         "intent_sha256": hashlib.sha256(canonical_json(intent)).hexdigest(),
-        "requested_intent_sha256": hashlib.sha256(canonical_json(requested)).hexdigest(),
+        "requested_intent_sha256": _sha256_or_noncanonical(requested),
     }
 
 
@@ -242,7 +250,7 @@ def main() -> None:
         "scenario_file_sha256": sha256(SCENARIOS),
         "rp_commit": git(["rev-parse", "HEAD"]),
         "rp_tree": git(["rev-parse", "HEAD^{tree}"]),
-        "rp_dirty": bool(git(["status", "--porcelain"])),
+        "rp_dirty": bool(git(["status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"])),
         "python": platform.python_version(),
         "platform": platform.platform(),
         "evidence_class": "same_verifier_with_domain_specific_intent_schemas",

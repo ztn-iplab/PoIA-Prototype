@@ -1,0 +1,167 @@
+{
+  "environment": {
+    "commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+    "duration_s": 222.1,
+    "generated_at": 1796043210,
+    "trials": 50,
+    "working_tree_clean": true
+  },
+  "results": {
+    "amount/webauthn": {
+      "displayed_equals_intended": 50,
+      "example": {
+        "displayed": {
+          "account": "951084501994",
+          "amount": "150.00"
+        },
+        "executed": {
+          "account": "951084501994",
+          "amount": "1500.00"
+        },
+        "intended": {
+          "account": "951084501994",
+          "amount": "150.00"
+        },
+        "signed": {
+          "account": "951084501994",
+          "amount": "1500.00"
+        }
+      },
+      "executed_equals_intended": 0,
+      "executed_equals_signed": 50,
+      "signed_equals_displayed": 0,
+      "signed_equals_intended": 0,
+      "trials": 50
+    },
+    "amount/zt": {
+      "displayed_equals_intended": 0,
+      "example": {
+        "displayed": {
+          "account": "911065062665",
+          "amount": "1500.00"
+        },
+        "executed": {
+          "account": "911065062665",
+          "amount": "1500.00"
+        },
+        "intended": {
+          "account": "911065062665",
+          "amount": "150.00"
+        },
+        "signed": {
+          "account": "911065062665",
+          "amount": "1500.00"
+        }
+      },
+      "executed_equals_intended": 0,
+      "executed_equals_signed": 50,
+      "signed_equals_displayed": 50,
+      "signed_equals_intended": 0,
+      "trials": 50
+    },
+    "none/webauthn": {
+      "displayed_equals_intended": 50,
+      "example": {
+        "displayed": {
+          "account": "913054407632",
+          "amount": "150.00"
+        },
+        "executed": {
+          "account": "913054407632",
+          "amount": "150.00"
+        },
+        "intended": {
+          "account": "913054407632",
+          "amount": "150.00"
+        },
+        "signed": {
+          "account": "913054407632",
+          "amount": "150.00"
+        }
+      },
+      "executed_equals_intended": 50,
+      "executed_equals_signed": 50,
+      "signed_equals_displayed": 50,
+      "signed_equals_intended": 50,
+      "trials": 50
+    },
+    "none/zt": {
+      "displayed_equals_intended": 50,
+      "example": {
+        "displayed": {
+          "account": "944655288463",
+          "amount": "150.00"
+        },
+        "executed": {
+          "account": "944655288463",
+          "amount": "150.00"
+        },
+        "intended": {
+          "account": "944655288463",
+          "amount": "150.00"
+        },
+        "signed": {
+          "account": "944655288463",
+          "amount": "150.00"
+        }
+      },
+      "executed_equals_intended": 50,
+      "executed_equals_signed": 50,
+      "signed_equals_displayed": 50,
+      "signed_equals_intended": 50,
+      "trials": 50
+    },
+    "payee/webauthn": {
+      "displayed_equals_intended": 50,
+      "example": {
+        "displayed": {
+          "account": "965904055175",
+          "amount": "150.00"
+        },
+        "executed": {
+          "account": "912882049539",
+          "amount": "150.00"
+        },
+        "intended": {
+          "account": "965904055175",
+          "amount": "150.00"
+        },
+        "signed": {
+          "account": "912882049539",
+          "amount": "150.00"
+        }
+      },
+      "executed_equals_intended": 0,
+      "executed_equals_signed": 50,
+      "signed_equals_displayed": 0,
+      "signed_equals_intended": 0,
+      "trials": 50
+    },
+    "payee/zt": {
+      "displayed_equals_intended": 0,
+      "example": {
+        "displayed": {
+          "account": "912882049539",
+          "amount": "150.00"
+        },
+        "executed": {
+          "account": "912882049539",
+          "amount": "150.00"
+        },
+        "intended": {
+          "account": "928395359169",
+          "amount": "150.00"
+        },
+        "signed": {
+          "account": "912882049539",
+          "amount": "150.00"
+        }
+      },
+      "executed_equals_intended": 0,
+      "executed_equals_signed": 50,
+      "signed_equals_displayed": 50,
+      "signed_equals_intended": 0,
+      "trials": 50
+    }
+  }
+}

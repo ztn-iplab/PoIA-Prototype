@@ -154,7 +154,7 @@ class ParticipantWorkspaceHTTPTests(unittest.TestCase):
                         "session_id": session_id,
                         "from_account": account_id,
                         "external_account": "9007",
-                        "amount": "25.00",
+                        "amount": "25.00", "currency": "USD",
                     },
                 )
                 self.assertEqual(operation.status_code, 201)
@@ -194,7 +194,7 @@ class ParticipantWorkspaceHTTPTests(unittest.TestCase):
                         "session_id": session_id,
                         "from_account": account_id,
                         "external_account": "77553311",
-                        "amount": "30.00",
+                        "amount": "30.00", "currency": "USD",
                     },
                 )
                 self.assertEqual(altered.status_code, 201)

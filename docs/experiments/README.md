@@ -76,7 +76,7 @@ python3 scripts/run_sensitivity_analysis.py --trials 10 --out-dir experiments/se
 
 For each experiment, start with the Markdown table. Then inspect the summary JSON
 for exact aggregate values. Use the CSV trial files when you need trial-level
-evidence for reviewer responses or appendix material.
+evidence for supplementary or appendix material.
 
 Typical reading order:
 

@@ -16,7 +16,7 @@ def populated_store(expires_at: float = 2_000_000_000.0) -> InMemoryPoIA:
         intent_id="intent-1",
         intent_body={
             "action": "transfer",
-            "scope": {"amount": 100},
+            "scope": {"amount": 100, "currency": "USD"},
             "context": {"user_id": 7, "rp_id": "poia-demo-bank"},
         },
         created_at=1_900_000_000.0,
@@ -96,7 +96,7 @@ class PoIAStateMachineTests(unittest.TestCase):
         )
         requested = {
             **store.intents["intent-1"].intent_body,
-            "scope": {"amount": 1000},
+            "scope": {"amount": 1000, "currency": "USD"},
         }
         accepted, reason, _, _ = store.reserve_execution(
             "intent-1", 7, 1_900_000_002.0, requested
@@ -108,7 +108,7 @@ class PoIAStateMachineTests(unittest.TestCase):
     def test_mismatch_taxonomy_covers_protocol_bindings(self) -> None:
         approved = {
             "action": "ledger_post",
-            "scope": {"amount": 100},
+            "scope": {"amount": 100, "currency": "USD"},
             "context": {
                 "user_id": 7,
                 "rp_id": "ledger.local",
@@ -131,7 +131,7 @@ class PoIAStateMachineTests(unittest.TestCase):
                 {**approved, "context": {**approved["context"], "rp_id": "attacker.local"}},
                 "rp_mismatch",
             ),
-            ({**approved, "scope": {"amount": 101}}, "scope_mismatch"),
+            ({**approved, "scope": {"amount": 101, "currency": "USD"}}, "scope_mismatch"),
         )
         for requested, expected in cases:
             with self.subTest(expected=expected):

@@ -1,0 +1,15 @@
+{
+  "contains_bearer_tokens_or_reusable_proofs": false,
+  "integration": "FastAPI TestClient plus SQLite protected state",
+  "oauth_protocol_conformance_test": false,
+  "preregistration_sha256": "90586dce5fad5a2c4466704853ae6865de3b662a163e4997a0a9df196c695f38",
+  "proof_source": "in-process approved-proof test fixture",
+  "python_version": "3.10.20",
+  "repository_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "repository_dirty": false,
+  "requests": 1600,
+  "run_id": "revision-20261130",
+  "runner_sha256": "67fae416119043ee0a081749431fa25a1061247bd889fae23d70402454a2778a",
+  "tree_clean": true,
+  "trials_per_cell": 200
+}

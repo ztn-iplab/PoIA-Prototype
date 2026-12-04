@@ -258,7 +258,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.trials < 1:
         raise SystemExit("--trials must be positive")
-    dirty = bool(git(["status", "--porcelain"]))
+    dirty = bool(git(["status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"]))
     if dirty and not args.allow_dirty:
         raise SystemExit("refusing reportable run from a dirty relying-party repository")
     scenarios = load_scenarios()

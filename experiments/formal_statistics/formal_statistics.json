@@ -1,0 +1,1028 @@
+{
+  "commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "failures": [],
+  "machine": {
+    "cpus": 2,
+    "python": "3.10.20"
+  },
+  "theories": {
+    "Atomic binding, live-version guard removed": {
+      "file": "formal-models/proofs/without_current_version.spthy",
+      "flags": [
+        "--bound=20",
+        "--stop-on-trace=BFS"
+      ],
+      "lemmas": {
+        "no_execution_after_version_change": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/proofs/without_current_version.spthy",
+            "--prove=no_execution_after_version_change",
+            "--quit-on-warning",
+            "--bound=20",
+            "--stop-on-trace=BFS"
+          ],
+          "expected": "falsified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "falsified",
+          "processing_s": 2.87,
+          "reuse": false,
+          "steps": 113,
+          "wall_s": 2.91
+        }
+      },
+      "sha256": "2684f7cf8af95c575c7941e7d0cdd46f1e7c8a5b234a719151801e569b95b214"
+    },
+    "Atomic binding, signature check removed": {
+      "file": "formal-models/proofs/without_signature.spthy",
+      "flags": [
+        "--bound=20",
+        "--stop-on-trace=BFS"
+      ],
+      "lemmas": {
+        "causal_authorization": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/proofs/without_signature.spthy",
+            "--prove=causal_authorization",
+            "--quit-on-warning",
+            "--bound=20",
+            "--stop-on-trace=BFS"
+          ],
+          "expected": "falsified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "falsified",
+          "processing_s": 2.74,
+          "reuse": false,
+          "steps": 78,
+          "wall_s": 2.78
+        }
+      },
+      "sha256": "b068894c2260878ecb946921a6d59a3a9afdee67e78baab2a6a35b1c19ea1c8e"
+    },
+    "Atomic referent binding": {
+      "file": "formal-models/atomic_referent_binding.spthy",
+      "flags": [
+        "--bound=10",
+        "--oraclename=formal-models/oracle"
+      ],
+      "lemmas": {
+        "approval_origin": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=approval_origin",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.81,
+          "reuse": true,
+          "steps": 5,
+          "wall_s": 0.86
+        },
+        "causal_authorization": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=causal_authorization",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.91,
+          "reuse": false,
+          "steps": 6,
+          "wall_s": 0.95
+        },
+        "executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=executable",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 5.66,
+          "reuse": false,
+          "steps": 10,
+          "wall_s": 5.72
+        },
+        "key_secrecy": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=key_secrecy",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.81,
+          "reuse": true,
+          "steps": 5,
+          "wall_s": 0.85
+        },
+        "no_execution_after_version_change": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=no_execution_after_version_change",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.62,
+          "reuse": false,
+          "steps": 3,
+          "wall_s": 0.65
+        },
+        "resource_origin": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=resource_origin",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.97,
+          "reuse": true,
+          "steps": 30,
+          "wall_s": 1.0
+        },
+        "retired_version_not_read": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=retired_version_not_read",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [
+            "version_origin",
+            "resource_origin"
+          ],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.97,
+          "reuse": true,
+          "steps": 31,
+          "wall_s": 1.01
+        },
+        "signature_origin": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=signature_origin",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.92,
+          "reuse": true,
+          "steps": 12,
+          "wall_s": 0.95
+        },
+        "single_execution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=single_execution",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.83,
+          "reuse": false,
+          "steps": 23,
+          "wall_s": 0.86
+        },
+        "version_origin": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/atomic_referent_binding.spthy",
+            "--prove=version_origin",
+            "--quit-on-warning",
+            "--bound=10",
+            "--oraclename=formal-models/oracle"
+          ],
+          "expected": "verified",
+          "heuristic": "oracle (goal ranking)",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.98,
+          "reuse": true,
+          "steps": 30,
+          "wall_s": 1.01
+        }
+      },
+      "sha256": "1c1cccb1a036847d2cbfe8f06cec0e7b44a4db39e8370aea7605d2e797ca0174"
+    },
+    "Composition, one action, re-check removed": {
+      "file": "formal-models/combined_adversary/composition_one_action_no_rsi.spthy",
+      "flags": [],
+      "lemmas": {
+        "full_lifecycle_non_reconstitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_one_action_no_rsi.spthy",
+            "--prove=full_lifecycle_non_reconstitution",
+            "--quit-on-warning"
+          ],
+          "expected": "falsified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "falsified",
+          "processing_s": 5.48,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 5.54
+        },
+        "norsi_attack_shape": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_one_action_no_rsi.spthy",
+            "--prove=norsi_attack_shape",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 102.1,
+          "reuse": false,
+          "steps": 32,
+          "wall_s": 102.33
+        },
+        "pipeline_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_one_action_no_rsi.spthy",
+            "--prove=pipeline_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 5.05,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 5.11
+        }
+      },
+      "sha256": "10492c73f83b0dca5306248c3d284ca98228ae7f1a063b9bd53596c0b4b15467"
+    },
+    "Composition, three actions": {
+      "file": "formal-models/combined_adversary/composition_three_action.spthy",
+      "flags": [],
+      "lemmas": {
+        "full_lifecycle_non_reconstitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_three_action.spthy",
+            "--prove=full_lifecycle_non_reconstitution",
+            "--quit-on-warning"
+          ],
+          "expected": "falsified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "falsified",
+          "processing_s": 8.84,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 8.91
+        },
+        "pipeline_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_three_action.spthy",
+            "--prove=pipeline_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 80.77,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 81.05
+        }
+      },
+      "sha256": "1e96fd2b82f74e82929b1c4df01324e4cfe2815a930c7e5a8c5594d9847e5ac4"
+    },
+    "Composition, two actions": {
+      "file": "formal-models/combined_adversary/composition_two_action.spthy",
+      "flags": [],
+      "lemmas": {
+        "combined_adversary_reachable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action.spthy",
+            "--prove=combined_adversary_reachable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 105.3,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 105.67
+        },
+        "full_lifecycle_non_reconstitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action.spthy",
+            "--prove=full_lifecycle_non_reconstitution",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.5,
+          "reuse": false,
+          "steps": 18,
+          "wall_s": 0.54
+        },
+        "pipeline_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action.spthy",
+            "--prove=pipeline_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 49.71,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 49.88
+        }
+      },
+      "sha256": "f3beb96473c5428841b2bd5324d71d4f24dc6d554b1f380ce5ec9b502f76c7b8"
+    },
+    "Composition, two actions, agreement removed": {
+      "file": "formal-models/combined_adversary/composition_two_action_no_agreement.spthy",
+      "flags": [],
+      "lemmas": {
+        "full_lifecycle_non_reconstitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action_no_agreement.spthy",
+            "--prove=full_lifecycle_non_reconstitution",
+            "--quit-on-warning"
+          ],
+          "expected": "falsified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "falsified",
+          "processing_s": 2.4,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 2.45
+        },
+        "noagree_attack_shape": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action_no_agreement.spthy",
+            "--prove=noagree_attack_shape",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 1.88,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 1.92
+        },
+        "pipeline_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action_no_agreement.spthy",
+            "--prove=pipeline_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 7.01,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 7.09
+        }
+      },
+      "sha256": "b9e66be116299a0ed37818e708a27ae54c3aca93b176ba60e2a2b29c96a3abde"
+    },
+    "Composition, two actions, fresh mutation, agreement removed": {
+      "file": "formal-models/combined_adversary/composition_two_action_fresh_mutation_no_agreement.spthy",
+      "flags": [],
+      "lemmas": {
+        "full_lifecycle_non_reconstitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action_fresh_mutation_no_agreement.spthy",
+            "--prove=full_lifecycle_non_reconstitution",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.45,
+          "reuse": false,
+          "steps": 15,
+          "wall_s": 0.48
+        },
+        "pipeline_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/combined_adversary/composition_two_action_fresh_mutation_no_agreement.spthy",
+            "--prove=pipeline_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 6.96,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 7.02
+        }
+      },
+      "sha256": "6a1e11aa2af8aa799fa894c94cdb125c458aee3365c4a58cbfeac81a054208c6"
+    },
+    "Core (earlier work)": {
+      "file": "formal-models/poia_protocol_baseline.spthy",
+      "flags": [],
+      "lemmas": {
+        "action_substitution_impossibility": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=action_substitution_impossibility",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.68,
+          "reuse": false,
+          "steps": 5,
+          "wall_s": 0.72
+        },
+        "context_confinement": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=context_confinement",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.85,
+          "reuse": false,
+          "steps": 5,
+          "wall_s": 0.9
+        },
+        "intent_non_transferability": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=intent_non_transferability",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.7,
+          "reuse": false,
+          "steps": 14,
+          "wall_s": 0.73
+        },
+        "no_execution_without_matching_intent": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=no_execution_without_matching_intent",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.73,
+          "reuse": false,
+          "steps": 7,
+          "wall_s": 0.78
+        },
+        "nonce_freshness": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=nonce_freshness",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.7,
+          "reuse": false,
+          "steps": 3,
+          "wall_s": 0.74
+        },
+        "protocol_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=protocol_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 1.23,
+          "reuse": false,
+          "steps": 9,
+          "wall_s": 1.26
+        },
+        "replay_resistance": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=replay_resistance",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.66,
+          "reuse": false,
+          "steps": 10,
+          "wall_s": 0.7
+        },
+        "session_compromise_does_not_imply_execution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/poia_protocol_baseline.spthy",
+            "--prove=session_compromise_does_not_imply_execution",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.76,
+          "reuse": false,
+          "steps": 8,
+          "wall_s": 0.8
+        }
+      },
+      "sha256": "b7b69789eba179bfcc81332cfb91d24d66a380ab43b67702551969355ed48503"
+    },
+    "Full-lifecycle composition": {
+      "file": "formal-models/full_lifecycle_non_reconstitution.spthy",
+      "flags": [],
+      "lemmas": {
+        "full_lifecycle_non_reconstitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/full_lifecycle_non_reconstitution.spthy",
+            "--prove=full_lifecycle_non_reconstitution",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.45,
+          "reuse": false,
+          "steps": 17,
+          "wall_s": 0.49
+        },
+        "pipeline_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/full_lifecycle_non_reconstitution.spthy",
+            "--prove=pipeline_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 5.79,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 5.84
+        },
+        "weak_pipeline_vulnerable_to_single_compromise": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/full_lifecycle_non_reconstitution.spthy",
+            "--prove=weak_pipeline_vulnerable_to_single_compromise",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.56,
+          "reuse": false,
+          "steps": 8,
+          "wall_s": 0.6
+        }
+      },
+      "sha256": "b98f0a25afc6935478e19945eec7e50e828a325b04a303ac6face0eb46562e91"
+    },
+    "Referent-State Integrity": {
+      "file": "formal-models/referent_state_integrity.spthy",
+      "flags": [],
+      "lemmas": {
+        "legacy_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/referent_state_integrity.spthy",
+            "--prove=legacy_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 2.28,
+          "reuse": false,
+          "steps": 13,
+          "wall_s": 2.32
+        },
+        "legacy_vulnerable_to_referent_substitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/referent_state_integrity.spthy",
+            "--prove=legacy_vulnerable_to_referent_substitution",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 1.51,
+          "reuse": false,
+          "steps": 15,
+          "wall_s": 1.54
+        },
+        "rsi_accept_uses_committed_version": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/referent_state_integrity.spthy",
+            "--prove=rsi_accept_uses_committed_version",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 1.05,
+          "reuse": true,
+          "steps": 12,
+          "wall_s": 1.08
+        },
+        "rsi_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/referent_state_integrity.spthy",
+            "--prove=rsi_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 1.84,
+          "reuse": false,
+          "steps": 16,
+          "wall_s": 1.88
+        },
+        "rsi_prevents_referent_substitution": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/referent_state_integrity.spthy",
+            "--prove=rsi_prevents_referent_substitution",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.79,
+          "reuse": false,
+          "steps": 2,
+          "wall_s": 0.82
+        },
+        "superseded_version_never_read": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/referent_state_integrity.spthy",
+            "--prove=superseded_version_never_read",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": true,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 1.88,
+          "reuse": true,
+          "steps": 74,
+          "wall_s": 1.93
+        }
+      },
+      "sha256": "c1cca07a58ab25b437f850df70a3bd11dc610b4cc777b4b11e3d42e518f3a1e6"
+    },
+    "k-of-n Confinement": {
+      "file": "formal-models/kofn_confinement.spthy",
+      "flags": [],
+      "lemmas": {
+        "k1_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/kofn_confinement.spthy",
+            "--prove=k1_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.28,
+          "reuse": false,
+          "steps": 4,
+          "wall_s": 0.32
+        },
+        "k1_vulnerable_to_single_root_compromise": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/kofn_confinement.spthy",
+            "--prove=k1_vulnerable_to_single_root_compromise",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.31,
+          "reuse": false,
+          "steps": 7,
+          "wall_s": 0.34
+        },
+        "k2_executable": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/kofn_confinement.spthy",
+            "--prove=k2_executable",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "exists-trace",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.3,
+          "reuse": false,
+          "steps": 6,
+          "wall_s": 0.34
+        },
+        "k2_never_signs_substituted_value": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/kofn_confinement.spthy",
+            "--prove=k2_never_signs_substituted_value",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.28,
+          "reuse": false,
+          "steps": 7,
+          "wall_s": 0.31
+        },
+        "k2_resists_single_root_compromise": {
+          "command": [
+            "tamarin-prover",
+            "formal-models/kofn_confinement.spthy",
+            "--prove=k2_resists_single_root_compromise",
+            "--quit-on-warning"
+          ],
+          "expected": "verified",
+          "heuristic": "default",
+          "hidden_lemmas": [],
+          "induction": false,
+          "kind": "all-traces",
+          "log_tail": null,
+          "outcome": "verified",
+          "processing_s": 0.29,
+          "reuse": false,
+          "steps": 9,
+          "wall_s": 0.33
+        }
+      },
+      "sha256": "33afaa7573482cd4c32814adf0a30bb0d293c4c89ace90eafca0d622359a3bc1"
+    }
+  },
+  "tool": {
+    "maude": "3.5.1",
+    "oracle_sha256": "22d8f3c66394a4b30d8018ba0bf52e9cf67475f3a431dbe5705fa42169b4cbce",
+    "tamarin": "1.12.0"
+  }
+}

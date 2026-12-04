@@ -1,0 +1,17 @@
+{
+  "created_at_utc": "2026-11-30T12:42:54.787175+00:00",
+  "evidence_class": "paired_session_baseline_and_poia_verifier_state_machine",
+  "experiment": "RQ2_robustness",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.10.20",
+  "random_seed": 20260824,
+  "rp_commit": "a6c0c9b5a1307788d4c14fc5d236ed9e17a52729",
+  "rp_dirty": false,
+  "rp_tree": "d59885d905c2bc4e9ebf741a783afa76e256d5b7",
+  "run_id": "rq2-revision-20261130",
+  "scenario_file": "experiments/manuscript_20260824/scenarios/rq2_robustness.json",
+  "scenario_file_sha256": "0969a8384f79241ef99c5249b7491341ddeaf2e03ab931a54759c08ab37a7327",
+  "schema_version": "1.0.0",
+  "trials_per_atomic_scenario": 200,
+  "warmup_trials": 10
+}

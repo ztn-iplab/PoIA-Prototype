@@ -48,3 +48,7 @@ tamarin/results/
 experiments/track_e/raw/
 PoIA_Extended/
 PoIA_Journal/
+
+# Node packages for the canonicalization oracle (installed from package.json)
+node_modules/
+package-lock.json

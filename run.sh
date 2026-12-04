@@ -327,6 +327,9 @@ fi
 if [[ "${1:-}" == "--build" ]]; then
   "${compose_cmd[@]}" build --no-cache poia-bank
   "${compose_cmd[@]}" up -d
+  # podman-compose keeps a running container on its old image after a rebuild;
+  # replace the app container so it runs the image just built. Data volumes are kept.
+  "${compose_cmd[@]}" up -d --no-deps --force-recreate poia-bank
   post_start_check
 elif [[ "${1:-}" == "--resume" ]]; then
   if ! "${compose_cmd[@]}" up -d --no-build; then

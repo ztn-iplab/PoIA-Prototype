@@ -1,0 +1,221 @@
+{
+  "aggregates": [
+    {
+      "display_name": "Baseline session authorization",
+      "metrics": {
+        "canonicalization_ms": {
+          "max": 21.22804,
+          "mean": 0.007489484133333333,
+          "median": 0.003104,
+          "n": 30000,
+          "p95": 0.012432,
+          "p99": 0.020350079999999986,
+          "stdev": 0.17138202455538276
+        },
+        "end_to_end_latency_ms": {
+          "max": 45.422186,
+          "mean": 0.020647026933333333,
+          "median": 0.007724,
+          "n": 30000,
+          "p95": 0.0259751,
+          "p99": 0.03875619999999997,
+          "stdev": 0.4543585117276604
+        },
+        "intent_construction_ms": {
+          "max": 0.034403,
+          "mean": 0.0005356213666666667,
+          "median": 0.000286,
+          "n": 30000,
+          "p95": 0.001311,
+          "p99": 0.0015640099999999985,
+          "stdev": 0.0006526315981241885
+        },
+        "server_side_latency_ms": {
+          "max": 45.422186,
+          "mean": 0.020647026933333333,
+          "median": 0.007724,
+          "n": 30000,
+          "p95": 0.0259751,
+          "p99": 0.03875619999999997,
+          "stdev": 0.4543585117276604
+        },
+        "signature_generation_ms": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30000,
+          "p95": 0.0,
+          "p99": 0.0,
+          "stdev": 0.0
+        },
+        "verification_ms": {
+          "max": 45.416103,
+          "mean": 0.011125649866666667,
+          "median": 0.0037165,
+          "n": 30000,
+          "p95": 0.010490049999999999,
+          "p99": 0.018768079999999986,
+          "stdev": 0.41392762330340105
+        }
+      },
+      "mode": "baseline",
+      "modeled_user_interaction_ms": 0.0,
+      "operations": 30000,
+      "ops_per_user": 250,
+      "server_side_throughput_ops_per_second": 26356.65176306559,
+      "users": 120,
+      "wall_clock_seconds": 1.138232589999916
+    },
+    {
+      "display_name": "PoIA with WebAuthn",
+      "metrics": {
+        "canonicalization_ms": {
+          "max": 3.679991,
+          "mean": 0.07637433533333333,
+          "median": 0.069063,
+          "n": 30000,
+          "p95": 0.12182835,
+          "p99": 0.17554293999999954,
+          "stdev": 0.046579281668843765
+        },
+        "end_to_end_latency_ms": {
+          "max": 6022.133604,
+          "mean": 5508.1716934724,
+          "median": 5501.064774,
+          "n": 30000,
+          "p95": 5536.26498145,
+          "p99": 5614.64159983,
+          "stdev": 22.154661475447288
+        },
+        "intent_construction_ms": {
+          "max": 1.413106,
+          "mean": 0.0031592429,
+          "median": 0.002708,
+          "n": 30000,
+          "p95": 0.0050300499999999995,
+          "p99": 0.009172199999999967,
+          "stdev": 0.010169944212477253
+        },
+        "server_side_latency_ms": {
+          "max": 522.133604,
+          "mean": 8.1716934724,
+          "median": 1.0647739999999999,
+          "n": 30000,
+          "p95": 36.26498144999999,
+          "p99": 114.64159982999982,
+          "stdev": 22.15466147544729
+        },
+        "signature_generation_ms": {
+          "max": 295.190729,
+          "mean": 4.0229277482,
+          "median": 0.36937149999999996,
+          "n": 30000,
+          "p95": 15.832974,
+          "p99": 71.65156063999959,
+          "stdev": 14.452664080498662
+        },
+        "verification_ms": {
+          "max": 348.043759,
+          "mean": 4.066404078266666,
+          "median": 0.5028064999999999,
+          "n": 30000,
+          "p95": 15.618275699999998,
+          "p99": 68.97508238999912,
+          "stdev": 14.138466235097722
+        }
+      },
+      "mode": "poia_webauthn",
+      "modeled_user_interaction_ms": 5500.0,
+      "operations": 30000,
+      "ops_per_user": 250,
+      "server_side_throughput_ops_per_second": 3375.3688709848593,
+      "users": 120,
+      "wall_clock_seconds": 8.88791748299991
+    },
+    {
+      "display_name": "PoIA with ZT-Authenticator",
+      "metrics": {
+        "canonicalization_ms": {
+          "max": 3.221049,
+          "mean": 0.0779296053,
+          "median": 0.0704125,
+          "n": 30000,
+          "p95": 0.12423239999999999,
+          "p99": 0.17323121999999996,
+          "stdev": 0.03499483365369396
+        },
+        "end_to_end_latency_ms": {
+          "max": 3976.396723,
+          "mean": 3408.9964064731334,
+          "median": 3401.0747844999996,
+          "n": 30000,
+          "p95": 3437.67678335,
+          "p99": 3537.9944996,
+          "stdev": 27.66015718584537
+        },
+        "intent_construction_ms": {
+          "max": 0.485119,
+          "mean": 0.0030718744333333332,
+          "median": 0.002709,
+          "n": 30000,
+          "p95": 0.005016,
+          "p99": 0.00781318999999997,
+          "stdev": 0.003688791945736844
+        },
+        "server_side_latency_ms": {
+          "max": 576.396723,
+          "mean": 8.996406473133334,
+          "median": 1.0747844999999998,
+          "n": 30000,
+          "p95": 37.67678334999998,
+          "p99": 137.99449959999998,
+          "stdev": 27.66015718584537
+        },
+        "signature_generation_ms": {
+          "max": 520.901705,
+          "mean": 4.289886945666667,
+          "median": 0.36543499999999995,
+          "n": 30000,
+          "p95": 16.17435114999997,
+          "p99": 76.61331772999989,
+          "stdev": 17.67846894041235
+        },
+        "verification_ms": {
+          "max": 507.725479,
+          "mean": 4.622702216766666,
+          "median": 0.503396,
+          "n": 30000,
+          "p95": 16.55260149999998,
+          "p99": 83.03801836999993,
+          "stdev": 18.76571335340371
+        }
+      },
+      "mode": "poia_zt_authenticator",
+      "modeled_user_interaction_ms": 3400.0,
+      "operations": 30000,
+      "ops_per_user": 250,
+      "server_side_throughput_ops_per_second": 3368.503184539952,
+      "users": 120,
+      "wall_clock_seconds": 8.906032845000027
+    }
+  ],
+  "configurations": {
+    "baseline": {
+      "display_name": "Baseline session authorization",
+      "modeled_user_interaction_ms": 0.0
+    },
+    "poia_webauthn": {
+      "display_name": "PoIA with WebAuthn",
+      "modeled_user_interaction_ms": 5500.0
+    },
+    "poia_zt_authenticator": {
+      "display_name": "PoIA with ZT-Authenticator",
+      "modeled_user_interaction_ms": 3400.0
+    }
+  },
+  "experiment": "performance_scalability",
+  "loads": [
+    120
+  ],
+  "ops_per_user": 250
+}

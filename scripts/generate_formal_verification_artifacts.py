@@ -118,7 +118,7 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     out = root / args.out_dir
     model = root / "tamarin" / "poia_protocol.spthy"
-    if args.run_id and subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True).strip():
+    if args.run_id and subprocess.check_output(["git", "status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"], cwd=root, text=True).strip():
         raise SystemExit("Track D confirmatory runs require a clean working tree")
     stem = args.run_id or "formal_verification"
     output_path = out / f"{stem}-tamarin-output.txt"

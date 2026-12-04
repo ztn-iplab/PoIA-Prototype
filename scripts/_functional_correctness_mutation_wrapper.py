@@ -43,4 +43,8 @@ elif MODE == "no_normalization":
 else:
     raise SystemExit("set POIA_FC_MUTATION=always_accept|always_reject|no_normalization")
 
+# A deliberately broken verifier must never write into the reported results folder.
+if "--out-dir" not in sys.argv:
+    sys.argv += ["--out-dir", str(ROOT / "experiments" / "functional_correctness_stress" / "_harness_validation"
+                                  / f"mutation-{MODE.replace('_', '-')}")]
 runpy.run_path(str(ROOT / "scripts" / "measure_functional_correctness.py"), run_name="__main__")

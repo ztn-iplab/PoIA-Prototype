@@ -8,3 +8,4 @@ pyotp==2.9.0
 qrcode==7.4.2
 pillow==12.3.0
 fido2==2.2.1
+rfc8785==0.1.4

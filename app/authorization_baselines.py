@@ -102,3 +102,58 @@ class PoIAExactIntentGate:
             return False, "semantic_mismatch"
         self._consumed = True
         return True, None
+
+
+class DynamicLinkingGate:
+    """Transaction confirmation in the PSD2 dynamic-linking style, under the same
+    assumptions PoIA gets.
+
+    What the user confirms and the authenticator signs: action, amount, currency
+    and payee, as displayed. The confirming credential binds the principal and,
+    as with WebAuthn or Secure Payment Confirmation, the relying party's origin.
+    The confirmation is single use with atomic consumption and expires after the
+    same 60 seconds as a PoIA intent. Verification compares the request with the
+    confirmed values. Nothing else is bound: tenant, endpoint, session, device,
+    workflow and delegation fields are not part of a payment confirmation.
+
+    ``payee_key`` names the scope field holding the payee identifier."""
+
+    BOUND_CONTEXT = ("rp_id",)
+
+    def __init__(self, ttl_seconds: int = 60, payee_key: str = "beneficiary_id") -> None:
+        import threading
+
+        self.ttl_seconds = ttl_seconds
+        self.payee_key = payee_key
+        self._lock = threading.Lock()
+        self._approval: Optional[tuple] = None
+        self._expires_at = 0.0
+        self._consumed = False
+
+    def confirmed_fields(self, request: AuthorizationRequest) -> tuple:
+        return (
+            request.principal,
+            request.action,
+            canonical_json({"amount": request.scope.get("amount"), "currency": request.scope.get("currency")}),
+            request.scope.get(self.payee_key),
+            tuple(request.context.get(key) for key in self.BOUND_CONTEXT),
+        )
+
+    def approve(self, request: AuthorizationRequest, now: float) -> None:
+        with self._lock:
+            self._approval = self.confirmed_fields(request)
+            self._expires_at = now + self.ttl_seconds
+            self._consumed = False
+
+    def authorize(self, request: AuthorizationRequest, now: float) -> Decision:
+        with self._lock:
+            if self._approval is None:
+                return False, "confirmation_missing"
+            if self._consumed:
+                return False, "confirmation_consumed"
+            if now > self._expires_at:
+                return False, "confirmation_expired"
+            if self.confirmed_fields(request) != self._approval:
+                return False, "confirmed_field_mismatch"
+            self._consumed = True
+            return True, None

@@ -1,0 +1,150 @@
+{
+  "fault_cells": [
+    {
+      "detection_latency": {
+        "iqr_ms": 0.2100035,
+        "median_ms": 0.9039429999999999,
+        "n": 200,
+        "p95_ms": 14.674251049999995,
+        "p99_ms": 16.413732969999998
+      },
+      "failed_closed": 200,
+      "incorrect_executions": 0,
+      "outage_n": 200,
+      "recovered_accepts": 200,
+      "recovery_ms": 230.193443,
+      "topology": "shared_verifier"
+    },
+    {
+      "detection_latency": {
+        "iqr_ms": 0.1506167500000002,
+        "median_ms": 1.3006075,
+        "n": 200,
+        "p95_ms": 1.6598762,
+        "p99_ms": 1.7580223099999999
+      },
+      "failed_closed": 200,
+      "incorrect_executions": 0,
+      "outage_n": 200,
+      "recovered_accepts": 200,
+      "recovery_ms": 245.624361,
+      "topology": "hybrid"
+    }
+  ],
+  "manifest": "experiments/revision_20261130/track_c/manifests/revision-20261130.json",
+  "normal_cells": [
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.13493650000000001,
+        "median_ms": 0.8725959999999999,
+        "n": 2000,
+        "p95_ms": 1.2689473999999998,
+        "p99_ms": 1.53367846
+      },
+      "n": 2000,
+      "topology": "gateway_only",
+      "workload": "legitimate"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.025309250000000005,
+        "median_ms": 0.1984955,
+        "n": 2000,
+        "p95_ms": 0.25070905,
+        "p99_ms": 0.30628294
+      },
+      "n": 2000,
+      "topology": "gateway_only",
+      "workload": "semantic_mismatch"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.2187794999999999,
+        "median_ms": 1.0529335,
+        "n": 2000,
+        "p95_ms": 1.4177821,
+        "p99_ms": 1.7509852
+      },
+      "n": 2000,
+      "topology": "service_local",
+      "workload": "legitimate"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.12449599999999994,
+        "median_ms": 1.088437,
+        "n": 2000,
+        "p95_ms": 1.4000574499999998,
+        "p99_ms": 1.5862451499999997
+      },
+      "n": 2000,
+      "topology": "service_local",
+      "workload": "semantic_mismatch"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.11498649999999988,
+        "median_ms": 1.4423564999999998,
+        "n": 2000,
+        "p95_ms": 1.7348109499999997,
+        "p99_ms": 1.9970526999999998
+      },
+      "n": 2000,
+      "topology": "shared_verifier",
+      "workload": "legitimate"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.09412299999999996,
+        "median_ms": 1.4283095000000001,
+        "n": 2000,
+        "p95_ms": 1.68488745,
+        "p99_ms": 1.9584397599999999
+      },
+      "n": 2000,
+      "topology": "shared_verifier",
+      "workload": "semantic_mismatch"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.3387539999999998,
+        "median_ms": 2.1676665,
+        "n": 2000,
+        "p95_ms": 2.88035445,
+        "p99_ms": 3.28702706
+      },
+      "n": 2000,
+      "topology": "hybrid",
+      "workload": "legitimate"
+    },
+    {
+      "incorrect_accepts": 0,
+      "incorrect_rejects": 0,
+      "latency": {
+        "iqr_ms": 0.02001799999999998,
+        "median_ms": 0.198061,
+        "n": 2000,
+        "p95_ms": 0.22704524999999998,
+        "p99_ms": 0.23929128
+      },
+      "n": 2000,
+      "topology": "hybrid",
+      "workload": "semantic_mismatch"
+    }
+  ],
+  "run_id": "revision-20261130"
+}

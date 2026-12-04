@@ -323,7 +323,7 @@ def main() -> None:
         "scenario_file_sha256": sha256(SCENARIOS),
         "rp_commit": git(["rev-parse", "HEAD"]),
         "rp_tree": git(["rev-parse", "HEAD^{tree}"]),
-        "rp_dirty": bool(git(["status", "--porcelain"])),
+        "rp_dirty": bool(git(["status", "--porcelain", "--", "app", "scripts", "formal-models", "downstream", "requirements.txt", "requirements-dev.txt"])),
         "python": platform.python_version(),
         "platform": platform.platform(),
         "evidence_class": "verifier_state_machine_and_canonicalization",

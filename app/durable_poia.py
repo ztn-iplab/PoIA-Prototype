@@ -9,6 +9,7 @@ from dataclasses import asdict
 from functools import wraps
 
 from .db import db_connect, transaction
+from .server_timing import timed
 from .model import InMemoryPoIA, IntentRecord, ChallengeRecord, ProofRecord
 
 _batch = ContextVar("poia_execution_batch", default=None)
@@ -118,6 +119,7 @@ class DurablePoIA(InMemoryPoIA):
         with transaction():
             return super().approve_proof(proof, now)
 
+    @timed("nonce")
     def reserve_execution(self, intent_id, principal_id, now, requested_intent_body=None):
         with transaction() as conn:
             result = super().reserve_execution(intent_id, principal_id, now, requested_intent_body)
